@@ -576,44 +576,78 @@
             color: var(--accent-color, #FF3B30);
         }
 
-        /* ===== 디자인3: 판타지 RPG 스타일 (돌/가죽 패널 + 금테 장식) =====
-           디자인1의 레이아웃(순위 · 프로필 · 닉네임 · 추천수)을 그대로 쓰고, 색/테두리/장식만 덮어씀 */
+        /* ===== 디자인3: 구리 프레임 + 양피지 =====
+           디자인1의 레이아웃(순위 · 프로필 · 닉네임 · 추천수)을 그대로 쓰고, 색/테두리/질감만 덮어씀 */
         body.design-wow {
-            --wow-gold: #ffd100;
-            --wow-gold-dim: #c8a24a;
-            --wow-gold-dark: #6b5420;
-            --wow-stone: #16110b;
-            --wow-stone-2: #251b10;
-            --wow-ink: #f5e6b8;
+            --cu-light: #f3bd8a;
+            --cu: #b87333;
+            --cu-mid: #8f4f1e;
+            --cu-dark: #5a2c0c;
+            --cu-darkest: #2e1505;
+            --pm-light: #f8edcc;
+            --pm: #ecd9a3;
+            --pm-edge: #a8854a;
+            --pm-ink: #3a2410;
+            --pm-ink-soft: #6b4a26;
+            --parch-noise: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.75'%20numOctaves='3'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.36%20%200%200%200%200%200.22%20%200%200%200%200%200.07%20%200%200%200%200.42%20-0.08'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+
+            --text-primary: var(--pm-ink);
+            --text-secondary: var(--pm-ink-soft);
+            --text-muted: #8a6a40;
+            --qr-desc-color: var(--pm-ink);
+            --header-text-shadow: 0 1px 0 rgba(255,240,200,.7);
+            --update-text-shadow: none;
         }
+        /* 구리 프레임 (그라디언트 테두리 + 모서리 리벳) + 양피지 바탕 */
         body.design-wow #widget-container {
             border-radius: 6px;
+            border: 10px solid;
+            border-image: linear-gradient(135deg, var(--cu-light) 0%, var(--cu) 20%, var(--cu-dark) 42%, var(--cu-light) 60%, var(--cu) 80%, var(--cu-darkest) 100%) 1;
             background:
-                linear-gradient(180deg, rgba(40,28,14,.96), rgba(18,12,6,.96)) !important;
-            border: 3px solid var(--wow-gold-dim);
+                radial-gradient(circle, #fbd9b0 0, #c27a3c 30%, #6e3510 64%, transparent 68%) top 4px left 4px / 16px 16px no-repeat,
+                radial-gradient(circle, #fbd9b0 0, #c27a3c 30%, #6e3510 64%, transparent 68%) top 4px right 4px / 16px 16px no-repeat,
+                radial-gradient(circle, #fbd9b0 0, #c27a3c 30%, #6e3510 64%, transparent 68%) bottom 4px left 4px / 16px 16px no-repeat,
+                radial-gradient(circle, #fbd9b0 0, #c27a3c 30%, #6e3510 64%, transparent 68%) bottom 4px right 4px / 16px 16px no-repeat,
+                var(--parch-noise),
+                radial-gradient(ellipse at 50% 45%, rgba(255,240,200,0) 50%, rgba(110,62,16,.42) 100%),
+                linear-gradient(180deg, #dcc58f, #c8ab70) !important;
             box-shadow:
-                inset 0 0 0 2px #000,
-                inset 0 0 0 4px var(--wow-gold-dark),
-                inset 0 0 30px rgba(0,0,0,.7),
-                0 0 0 2px #000;
+                inset 0 0 0 2px rgba(46,21,5,.85),
+                inset 0 0 28px rgba(90,44,12,.55),
+                0 0 0 2px var(--cu-darkest),
+                0 4px 14px rgba(0,0,0,.45);
         }
         body.design-wow .widget-title {
-            color: var(--wow-gold);
+            color: var(--cu-dark);
             font-weight: 900;
-            letter-spacing: .04em;
-            text-shadow: 0 2px 0 #000, 0 0 10px rgba(255,209,0,.35);
+            letter-spacing: .03em;
+            text-shadow: 0 1px 0 rgba(255,240,200,.8);
         }
+        body.design-wow .deadline-text {
+            background: rgba(248,237,204,.85);
+            color: var(--pm-ink);
+            border: 1px solid var(--cu-mid);
+            border-radius: 3px;
+        }
+
+        /* 댓글 카드 = 양피지 조각 + 얇은 구리 테두리 */
         body.design-wow .comment-box,
         body.design-wow.theme-light .comment-box:not(.pinned-comment),
         body.design-wow:not(.theme-light) .comment-box:not(.pinned-comment) {
-            border-radius: 4px !important;
-            background: linear-gradient(180deg, var(--wow-stone-2), var(--wow-stone)) !important;
-            border: 2px solid var(--wow-gold-dark) !important;
-            box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,220,130,.18), 0 3px 6px rgba(0,0,0,.55) !important;
+            border-radius: 3px !important;
+            background:
+                var(--parch-noise),
+                radial-gradient(ellipse at 50% 50%, rgba(255,246,215,.0) 55%, rgba(150,100,40,.28) 100%),
+                linear-gradient(180deg, var(--pm-light), var(--pm)) !important;
+            border: 2px solid var(--cu-mid) !important;
+            box-shadow:
+                inset 0 0 0 1px rgba(255,243,205,.75),
+                inset 0 0 14px rgba(150,100,40,.35),
+                0 3px 6px rgba(40,18,4,.45) !important;
         }
         body.design-wow .profile-pic {
-            border: 2px solid var(--wow-gold-dim) !important;
-            box-shadow: 0 0 0 1px #000;
+            border: 2px solid var(--cu) !important;
+            box-shadow: 0 0 0 1px var(--cu-darkest);
             box-sizing: border-box;
             margin: 6px 0 6px 6px;
             width: 64px !important;
@@ -621,62 +655,69 @@
             flex: 0 0 64px !important;
         }
         body.design-wow .rank-number {
-            color: var(--wow-gold) !important;
-            text-shadow: 0 2px 0 #000;
+            color: var(--cu-mid) !important;
+            text-shadow: 0 1px 0 rgba(255,245,215,.85);
         }
         body.design-wow .nickname {
-            color: var(--wow-ink) !important;
-            text-shadow: 0 2px 0 #000;
+            color: var(--pm-ink) !important;
+            text-shadow: 0 1px 0 rgba(255,245,215,.6);
         }
         body.design-wow .comment-box .up-col,
         body.design-wow .comment-box .thumb-icon,
         body.design-wow.theme-light .comment-box .up-col,
         body.design-wow:not(.theme-light) .comment-box .up-col {
-            color: #1eff00 !important; /* 희귀도 '고급' 초록 */
-            text-shadow: 0 2px 0 #000;
+            color: #7a2e0b !important;
+            text-shadow: 0 1px 0 rgba(255,245,215,.7);
         }
-        body.design-wow .up-col::before { color: var(--wow-gold-dim) !important; }
+        body.design-wow .up-col::before { color: var(--cu) !important; }
 
-        /* 내 댓글(고정): 전설 등급 주황 테두리 + 은은한 광채 */
+        /* 내 댓글 강조: 밝게 달아오른 구리빛 + 은은한 광채 (강조 OFF면 이 클래스 자체가 붙지 않음) */
         body.design-wow .pinned-comment,
         body.design-wow.theme-light .pinned-comment,
         body.design-wow:not(.theme-light) .pinned-comment {
-            background: linear-gradient(180deg, #4a2a08, #24130a) !important;
-            border: 2px solid #ff8000 !important;
-            box-shadow: inset 0 0 0 1px #000, inset 0 0 14px rgba(255,128,0,.35), 0 0 12px rgba(255,128,0,.45) !important;
+            background:
+                var(--parch-noise),
+                linear-gradient(180deg, #fde7a8, #ecb862) !important;
+            border: 2px solid #d4561c !important;
+            box-shadow:
+                inset 0 0 0 1px rgba(255,245,210,.85),
+                inset 0 0 16px rgba(214,110,40,.4),
+                0 0 12px rgba(224,123,57,.65) !important;
         }
-        body.design-wow .pinned-comment .rank-number,
-        body.design-wow .pinned-comment .nickname { color: #ffb347 !important; }
-        body.design-wow .pinned-comment .profile-pic { border-color: #ff8000 !important; }
+        body.design-wow .pinned-comment .rank-number { color: #b3380f !important; }
+        body.design-wow .pinned-comment .nickname { color: #5a1a04 !important; }
+        body.design-wow .pinned-comment .profile-pic { border-color: #d4561c !important; }
         body.design-wow .pinned-comment .up-col,
-        body.design-wow .pinned-comment .thumb-icon { color: #fff !important; }
+        body.design-wow .pinned-comment .thumb-icon { color: #5a1a04 !important; }
 
         body.design-wow .comment-box.grayed-out,
         body.design-wow:not(.theme-light) .comment-box.grayed-out {
-            filter: grayscale(100%);
-            opacity: .55;
+            filter: grayscale(85%) sepia(25%);
+            opacity: .6;
         }
         body.design-wow .pinned-comment.grayed-out { filter: none; opacity: 1; }
 
         body.design-wow .cutoff-row::before,
-        body.design-wow .cutoff-row::after { background-color: var(--wow-gold); }
-        body.design-wow .cutoff-label { color: var(--wow-gold-dim); }
-        body.design-wow .cutoff-value { color: var(--wow-gold); text-shadow: 0 2px 0 #000; }
+        body.design-wow .cutoff-row::after { background-color: var(--cu); }
+        body.design-wow .cutoff-label { color: var(--pm-ink-soft); }
+        body.design-wow .cutoff-value { color: #8a3410; text-shadow: 0 1px 0 rgba(255,245,215,.8); }
 
         body.design-wow .qr-section {
-            background: linear-gradient(180deg, var(--wow-stone-2), var(--wow-stone));
-            border: 2px solid var(--wow-gold-dim);
-            border-radius: 4px;
-            box-shadow: inset 0 0 0 1px #000;
+            background:
+                var(--parch-noise),
+                linear-gradient(180deg, var(--pm-light), var(--pm));
+            border: 2px solid var(--cu-mid);
+            border-radius: 3px;
+            box-shadow: inset 0 0 0 1px rgba(255,243,205,.75), inset 0 0 14px rgba(150,100,40,.3), 0 3px 6px rgba(40,18,4,.4);
         }
-        body.design-wow .qr-image { border: 3px solid var(--wow-gold-dim); border-radius: 4px; }
-        body.design-wow .qr-desc { text-shadow: 0 1px 0 #000; }
+        body.design-wow .qr-image { border: 3px solid var(--cu); border-radius: 3px; }
+        body.design-wow .qr-desc { text-shadow: 0 1px 0 rgba(255,245,215,.6); }
         body.design-wow .deadline-countdown,
         body.design-wow .countdown-value,
         body.design-wow .countdown-label,
         body.design-wow .countdown-ended {
-            color: var(--wow-gold);
-            text-shadow: 0 2px 0 #000;
+            color: var(--cu-dark);
+            text-shadow: 0 1px 0 rgba(255,240,200,.8);
         }
 
         /* 배경 끄기: 카드는 유지하고 위젯 전체의 바깥 배경만 투명하게 처리 */
@@ -854,6 +895,14 @@ function applyAccentColor(colorKey) {
     preset = preset || ACCENT_COLORS.red;
     document.documentElement.style.setProperty('--accent-color', preset.hex);
     document.documentElement.style.setProperty('--accent-color-rgb', preset.rgb);
+}
+
+// 내 댓글 강조 on/off: myhl=off 이면 pinned-comment(강조 스타일) 클래스를 일반 클래스로 바꿔서
+// 디자인1/2/3 모두 강조 없이 일반 카드와 똑같이 보이게 한다. (순위 자리·상단 고정 위치는 그대로)
+const MY_HIGHLIGHT_ON = new URLSearchParams(window.location.search).get('myhl') !== 'off';
+function resolveHighlightClass(extraClass) {
+    if (MY_HIGHLIGHT_ON || !extraClass) return extraClass;
+    return extraClass.replace(/\bpinned-comment\b/g, 'my-comment');
 }
 
 function applyDesignPreset(designKey) {
@@ -1395,7 +1444,7 @@ function createCommentElement(comment, rankText, extraClass, isPinned, rankDelta
     const upCount = comment.likeCnt ?? comment.up_cnt ?? comment.good_cnt ?? 0;
 
     const box = document.createElement("div");
-    box.className = `comment-box ${extraClass}`.trim();
+    box.className = `comment-box ${resolveHighlightClass(extraClass)}`.trim();
 
     box.innerHTML = `
         <div class="rank-col">
@@ -1417,7 +1466,7 @@ function createCommentElement(comment, rankText, extraClass, isPinned, rankDelta
 
 // 기존 댓글 엘리먼트 내용만 갱신 (재생성하지 않음 -> 이미지 재로딩/깜빡임 없음)
 function updateCommentElement(el, comment, rankText, extraClass, isPinned, rankDelta, upDelta, badgeText, danger) {
-    el.className = `comment-box ${extraClass}`.trim();
+    el.className = `comment-box ${resolveHighlightClass(extraClass)}`.trim();
 
     const nickname = comment.userNick || comment.user_nickname || comment.userId || "알 수 없음";
     const userId = comment.userId || comment.user_id || "";

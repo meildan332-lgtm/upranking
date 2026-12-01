@@ -438,6 +438,14 @@
                 </div>
 
                 <div class="form-group">
+                    <label>내 댓글 강조 (모든 디자인 적용)</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="myHighlightMode" value="on" checked> 켜기</label>
+                        <label><input type="radio" name="myHighlightMode" value="off"> 끄기</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
                     <label>내 댓글 상단 고정</label>
                     <div class="radio-group">
                         <label><input type="radio" name="pinMode" value="on" checked> 켜기 (맨 위 고정)</label>
@@ -503,7 +511,7 @@
                     <div class="radio-group">
                         <label><input type="radio" name="designMode" value="default" checked> 디자인1</label>
                         <label><input type="radio" name="designMode" value="ios"> 디자인2</label>
-                        <label><input type="radio" name="designMode" value="wow"> 디자인3 (판타지 RPG)</label>
+                        <label><input type="radio" name="designMode" value="wow"> 디자인3 (구리 프레임 · 양피지)</label>
                     </div>
                 </div>
 
@@ -715,6 +723,7 @@
             const deadline = document.getElementById('deadline').value;
             const showDeadline = document.getElementById('showDeadline').checked;
             const pinMode = document.querySelector('input[name="pinMode"]:checked').value;
+            const myHighlightMode = document.querySelector('input[name="myHighlightMode"]:checked').value;
             const pinNicknamesRaw = document.getElementById('pinNicknames').value;
             const mode = document.querySelector('input[name="mode"]:checked').value;
             const qrMode = document.querySelector('input[name="qrMode"]:checked').value;
@@ -730,7 +739,7 @@
 
             const baseUrl = window.location.origin + '/obs_widget_v6.html';
 
-            let finalUrl = `${baseUrl}?url=${encodeURIComponent(link)}&cutoff=${cutoff}&mode=${mode}&qr=${qrMode}&font=${encodeURIComponent(font)}&pin=${pinMode}&design=${encodeURIComponent(designMode)}&theme=${encodeURIComponent(themeMode)}&background=${encodeURIComponent(backgroundMode)}&color=${encodeURIComponent(pointColor)}`;
+            let finalUrl = `${baseUrl}?url=${encodeURIComponent(link)}&cutoff=${cutoff}&mode=${mode}&qr=${qrMode}&font=${encodeURIComponent(font)}&pin=${pinMode}&myhl=${myHighlightMode}&design=${encodeURIComponent(designMode)}&theme=${encodeURIComponent(themeMode)}&background=${encodeURIComponent(backgroundMode)}&color=${encodeURIComponent(pointColor)}`;
 
             if (showCutoffGap) {
                 finalUrl += '&cutoffGap=on';
