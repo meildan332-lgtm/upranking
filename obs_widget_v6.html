@@ -817,6 +817,57 @@
         body.design-wow:not(.theme-light) .cutoff-label { color: #dcb872; }
         body.design-wow:not(.theme-light) .cutoff-value { color: #f3a95a; text-shadow: 0 2px 4px rgba(0,0,0,.8); }
 
+        /* ===== 디자인3 얇은 프레임 (투박한 두꺼운 구리 테두리 대신 금빛 이중 선 + 작은 리벳) ===== */
+        body.design-wow {
+            --rivet: radial-gradient(circle, #fff3cf 0, #e0aa55 38%, #7a4412 72%, transparent 76%);
+            --frame-gap: #5e3a14;
+            --frame-line: #c89a4a;
+        }
+        body.design-wow:not(.theme-light) {
+            --frame-gap: #120b05;
+            --frame-line: #b98a3e;
+        }
+        body.design-wow #widget-container,
+        body.design-wow:not(.theme-light) #widget-container {
+            border: 2px solid var(--frame-line);
+            border-image: none;
+            border-radius: 8px;
+            box-shadow:
+                0 0 0 1px #0d0703,
+                inset 0 0 0 3px var(--frame-gap),
+                inset 0 0 0 4px var(--frame-line),
+                inset 0 0 26px rgba(0,0,0,.4),
+                0 6px 16px rgba(0,0,0,.5);
+        }
+        body.design-wow #widget-container {
+            background:
+                var(--rivet) top 7px left 7px / 10px 10px no-repeat,
+                var(--rivet) top 7px right 7px / 10px 10px no-repeat,
+                var(--rivet) bottom 7px left 7px / 10px 10px no-repeat,
+                var(--rivet) bottom 7px right 7px / 10px 10px no-repeat,
+                var(--parch-noise),
+                radial-gradient(ellipse at 50% 45%, rgba(255,240,200,0) 55%, rgba(110,62,16,.35) 100%),
+                linear-gradient(180deg, #dcc58f, #c8ab70) !important;
+        }
+        body.design-wow:not(.theme-light) #widget-container {
+            background:
+                var(--rivet) top 7px left 7px / 10px 10px no-repeat,
+                var(--rivet) top 7px right 7px / 10px 10px no-repeat,
+                var(--rivet) bottom 7px left 7px / 10px 10px no-repeat,
+                var(--rivet) bottom 7px right 7px / 10px 10px no-repeat,
+                radial-gradient(ellipse at 50% 35%, rgba(110,66,24,.22) 0, rgba(0,0,0,0) 65%),
+                linear-gradient(180deg, #1c130a, #0f0905) !important;
+        }
+        body.design-wow .widget-header {
+            padding-bottom: 8px;
+            border-bottom: 1px solid transparent;
+            border-image: linear-gradient(90deg, rgba(200,154,74,0), var(--frame-line) 15%, var(--frame-line) 85%, rgba(200,154,74,0)) 1;
+        }
+        body.design-wow .qr-section { border-radius: 6px; border: 2px solid var(--cu); }
+        body.design-wow .comment-box { border-radius: 6px !important; }
+        body.design-wow .profile-pic { border-radius: 4px; }
+        body.design-wow .qr-image { border: 3px solid var(--cu-dark); }
+
         /* 배경 끄기: 카드는 유지하고 위젯 전체의 바깥 배경만 투명하게 처리 */
         body.background-off #widget-container {
             background: transparent !important;
