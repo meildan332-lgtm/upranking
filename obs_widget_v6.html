@@ -576,69 +576,92 @@
             color: var(--accent-color, #FF3B30);
         }
 
-        /* ===== 디자인3: 월드 오브 워크래프트 스타일 (청동 프레임 + 심청색 + 양피지) ===== */
+        /* ===== 디자인3: 월드 오브 워크래프트 퀘스트 창 스타일 (어두운 금속 프레임 + 양피지 + 붉은 버튼 + 금빛 원형 테두리) ===== */
         body.design-wow {
-            --wow-gold: #e9c46a; --wow-gold-hi: #fff1c1; --wow-cream: #f7ecd0;
-            --text-primary: #f7ecd0; --text-secondary: #d9c799; --text-muted: #b9a679;
+            --wow-ink: #2b1a0a;
+            --wow-ink-soft: #5a3d1c;
+            --wow-gold: #d4a73a;
+            --wow-gold-hi: #f6e3a6;
+            --wow-cream: #f4ecd6;
+            --wow-metal: linear-gradient(135deg, #8a8a8a 0%, #444 20%, #1b1b1b 48%, #4d4d4d 76%, #929292 100%);
+            --text-primary: var(--wow-ink); --text-secondary: var(--wow-ink-soft); --text-muted: #8a7550;
             --header-text-shadow: none;
             --wow-serif: 'Cinzel', 'Noto Serif KR', serif;
+            --wow-paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .38  0 0 0 0 .22  0 0 0 0 .06  0 0 0 .26 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
         }
+
+        /* 바깥 프레임: 짙은 회색 금속 테두리 + 안쪽은 양피지 (가장자리로 갈수록 어두워지는 비네팅) */
         body.design-wow #widget-container {
             position: relative;
-            border: 7px solid transparent;
-            border-radius: 10px;
-            padding: 18px 16px 16px;
+            border: 9px solid transparent;
+            border-radius: 8px;
+            padding: 14px 14px 16px;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(54, 168, 226, .38), transparent 62%) padding-box,
-                linear-gradient(180deg, #0c4d7a 0%, #08324f 55%, #061f36 100%) padding-box,
-                linear-gradient(135deg, #f4deA0 0%, #a97d42 24%, #5e4026 50%, #b88a4c 76%, #f4dea0 100%) border-box;
-            box-shadow: inset 0 0 0 1px rgba(255, 236, 170, .6), inset 0 0 44px rgba(0, 0, 0, .55), 0 0 0 2px #2a1a0e, 0 6px 18px rgba(0, 0, 0, .6);
+                var(--wow-paper-noise) padding-box,
+                linear-gradient(180deg, #d7b87b 0%, #c9a565 55%, #bf9855 100%) padding-box,
+                var(--wow-metal) border-box;
+            box-shadow:
+                inset 0 0 0 1px #0b0b0b,
+                inset 0 0 38px rgba(78, 40, 6, .7),
+                0 0 0 2px #0a0a0a,
+                0 6px 16px rgba(0, 0, 0, .6);
         }
-        /* 위/아래 중앙의 청동 뾰족 장식 (로고의 방위 장식) */
         body.design-wow #widget-container::before,
-        body.design-wow #widget-container::after {
-            content: ""; position: absolute; left: 50%; width: 36px; height: 15px; margin-left: -18px; z-index: 2;
-            background: linear-gradient(90deg, #f6dc98, #a97d42 50%, #5e4026);
-        }
-        body.design-wow #widget-container::before { top: -21px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-        body.design-wow #widget-container::after { bottom: -21px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+        body.design-wow #widget-container::after { content: none; }
 
-        body.design-wow .widget-header { position: relative; justify-content: center; padding: 2px 0 10px; }
+        /* 타이틀 바: 어두운 금속 막대 + 가운데 제목 + 오른쪽 금빛 X 버튼 */
+        body.design-wow .widget-header {
+            position: relative; justify-content: center; align-items: center;
+            padding: 8px 40px; margin-bottom: 2px;
+            background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 45%, #151515 100%);
+            border: 2px solid #0b0b0b; border-radius: 4px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 -6px 10px rgba(0, 0, 0, .45), 0 2px 4px rgba(40, 20, 0, .5);
+        }
         body.design-wow .widget-header::after {
-            content: ""; position: absolute; left: 6%; right: 6%; bottom: 2px; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--wow-gold), transparent);
+            content: ""; position: absolute; right: 6px; top: 50%; width: 22px; height: 22px; margin-top: -11px;
+            border: 2px solid #1a0f04; border-radius: 3px;
+            background:
+                linear-gradient(45deg, transparent 42%, #2a1604 42% 58%, transparent 58%),
+                linear-gradient(-45deg, transparent 42%, #2a1604 42% 58%, transparent 58%),
+                linear-gradient(180deg, #f9bb3c, #c9780c);
+            box-shadow: inset 0 0 0 1px rgba(255, 240, 180, .6);
         }
         body.design-wow .widget-title {
-            font-family: var(--wow-serif); font-size: 29px; font-weight: 900; letter-spacing: .02em; text-align: center;
-            background: linear-gradient(180deg, #fffbe6 0%, #f2d98e 46%, #b98a48 100%);
-            -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 0 #3a2410) drop-shadow(0 0 6px rgba(0, 0, 0, .6));
+            font-family: var(--wow-serif); font-size: 21px; font-weight: 800; letter-spacing: .03em; text-align: center;
+            color: var(--wow-cream); text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .7);
         }
 
+        /* 순위 카드: 한 겹 더 밝은 양피지 조각 + 진한 갈색 테두리 */
         body.design-wow .comment-box {
-            min-height: 72px; padding: 0 14px 0 10px; gap: 12px; overflow: visible;
-            border: 2px solid transparent; border-radius: 6px;
+            min-height: 72px; padding: 0 14px 0 12px; gap: 14px; overflow: visible;
+            border: 2px solid #3b2a15; border-radius: 4px;
             background:
-                linear-gradient(180deg, rgba(8, 24, 42, .94), rgba(4, 13, 24, .97)) padding-box,
-                linear-gradient(135deg, #d9b46a, #6d4d2b 45%, #c9a15a) border-box;
-            box-shadow: inset 0 0 14px rgba(0, 0, 0, .6), 0 3px 8px rgba(0, 0, 0, .5);
+                var(--wow-paper-noise),
+                linear-gradient(180deg, #efdeae 0%, #e1c88b 100%);
+            box-shadow: inset 0 0 0 1px rgba(255, 244, 210, .55), inset 0 0 14px rgba(120, 70, 15, .4), 0 2px 5px rgba(40, 20, 0, .5);
         }
-        body.design-wow .rank-col { width: 40px; flex: 0 0 40px; margin: 0; }
+
+        /* 순위: 금빛 테두리를 두른 어두운 금속 원 (왼쪽 위 초상화 틀 느낌) */
+        body.design-wow .rank-col { width: 40px; flex: 0 0 40px; margin: 0 2px; }
         body.design-wow .rank-number {
             display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%;
-            font-family: var(--wow-serif); font-size: 20px; font-weight: 800; color: #2b1a0b;
-            background: radial-gradient(circle at 35% 30%, #fff1c1, #d9b46a 55%, #8a6232);
-            box-shadow: 0 0 0 2px #4b3320, 0 0 0 3px var(--wow-gold), 0 2px 5px rgba(0, 0, 0, .6);
+            font-family: var(--wow-serif); font-size: 20px; font-weight: 800; color: var(--wow-cream);
+            background: radial-gradient(circle at 35% 28%, #6a6a6a, #2b2b2b 60%, #111);
+            box-shadow: 0 0 0 2px #1a1208, 0 0 0 4px var(--wow-gold), 0 0 0 5px #3b2a0c, 0 2px 5px rgba(0, 0, 0, .55);
+            text-shadow: 0 1px 0 #000;
         }
-        body.design-wow .rank-number.rank-change { background: #0b2238; box-shadow: 0 0 0 2px #4b3320, 0 0 0 3px var(--wow-gold); }
+        body.design-wow .rank-number.rank-change { background: radial-gradient(circle at 35% 28%, #4a4a4a, #151515); }
+
+        /* 프로필: 원형 + 금빛 링 */
         body.design-wow .profile-pic {
-            width: 58px; height: 58px; flex: 0 0 58px; margin: 0; border-radius: 4px; object-fit: cover; background: #10283f;
-            border: 2px solid #c9a15a; box-shadow: 0 0 0 1px #3a2410, inset 0 0 6px rgba(0, 0, 0, .5);
+            width: 54px; height: 54px; flex: 0 0 54px; margin: 0 2px; border-radius: 50%; object-fit: cover; background: #5a4630;
+            border: 2px solid #1a1208;
+            box-shadow: 0 0 0 2px var(--wow-gold), 0 0 0 3px #3b2a0c, 0 2px 5px rgba(0, 0, 0, .5);
         }
         body.design-wow .info-col { min-width: 0; }
         body.design-wow .nickname {
-            font-size: 22px; font-weight: 700; color: var(--wow-cream); white-space: nowrap;
-            text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .8);
+            font-size: 22px; font-weight: 800; color: var(--wow-ink); white-space: nowrap;
+            text-shadow: 0 1px 0 rgba(255, 244, 210, .55);
         }
         body.design-wow .userid,
         body.design-wow .rank-delta-slot,
@@ -646,42 +669,59 @@
         body.design-wow .highlight-badge { display: none !important; }
         body.design-wow .up-col {
             margin-left: auto; min-width: 96px; justify-content: flex-end; gap: 3px;
-            font-family: var(--wow-serif); font-size: 25px; font-weight: 800; color: var(--wow-gold-hi); text-shadow: 0 1px 0 #000, 0 0 8px rgba(233, 196, 106, .35);
+            font-family: var(--wow-serif); font-size: 25px; font-weight: 800; color: var(--wow-ink);
+            text-shadow: 0 1px 0 rgba(255, 244, 210, .55);
         }
-        body.design-wow .up-col::before { content: "UP"; order: 3; align-self: flex-end; margin-bottom: 3px; font-size: 10px; font-weight: 800; color: #d9b46a; }
+        body.design-wow .up-col::before { content: "UP"; order: 3; align-self: flex-end; margin-bottom: 3px; font-size: 10px; font-weight: 800; color: #7a5a2a; text-shadow: none; }
         body.design-wow .up-count { order: 2; }
-        body.design-wow .up-delta-slot { order: 1; font-size: 12px; }
+        body.design-wow .up-delta-slot { order: 1; font-size: 12px; font-weight: 900; text-shadow: none; }
+        body.design-wow .delta-up { color: #1b6e1f; }
+        body.design-wow .delta-down { color: #a8140c; }
         body.design-wow .thumb-icon { display: none; }
+        body.design-wow .grayed-out .up-col, body.design-wow .grayed-out .nickname { color: var(--text-muted); }
 
-        /* 내 댓글 / 고정 댓글: 포인트 색상으로 빛나는 금테 */
+        /* 내 댓글 / 고정 댓글: 포인트 색이 은은하게 번지는 퀘스트 선택 강조 + 금테 */
         body.design-wow .pinned-comment {
+            border-color: #1a1208;
             background:
-                linear-gradient(180deg, rgba(var(--accent-color-rgb), .3), rgba(4, 13, 24, .97)) padding-box,
-                linear-gradient(135deg, #fff1c1, #e9c46a 40%, #a97d42) border-box;
-            box-shadow: inset 0 0 14px rgba(0, 0, 0, .5), 0 0 14px rgba(var(--accent-color-rgb), .55), 0 3px 8px rgba(0, 0, 0, .5);
+                linear-gradient(180deg, rgba(var(--accent-color-rgb), .32), rgba(var(--accent-color-rgb), .16)),
+                var(--wow-paper-noise),
+                linear-gradient(180deg, #f3e3b4 0%, #e6cd90 100%);
+            box-shadow: 0 0 0 2px var(--wow-gold), inset 0 0 14px rgba(120, 70, 15, .35), 0 0 14px rgba(var(--accent-color-rgb), .6), 0 3px 8px rgba(40, 20, 0, .5);
         }
 
-        body.design-wow .cutoff-row::before { background: var(--wow-gold); }
-        body.design-wow .cutoff-row::after { border-radius: 0; transform: rotate(45deg); background: var(--wow-gold); }
-        body.design-wow .cutoff-label { color: var(--text-secondary); }
-        body.design-wow .cutoff-value { font-family: var(--wow-serif); }
-
-        body.design-wow .deadline-text { border: 1px solid var(--wow-gold); border-radius: 4px; background: rgba(4, 13, 24, .8); }
-        body.design-wow .countdown-value {
-            font-family: var(--wow-serif); color: var(--wow-gold-hi); text-shadow: 0 2px 0 #3a2410, 0 0 10px rgba(233, 196, 106, .45);
+        /* UP 차이: 이미지의 붉은 버튼(Accept/Decline) 스타일 */
+        body.design-wow .cutoff-row::before { background: #7e160d; height: 3px; margin-top: -1px; right: 160px; }
+        body.design-wow .cutoff-row::after { border-radius: 0; transform: rotate(45deg); background: #7e160d; }
+        body.design-wow .cutoff-text {
+            min-width: 0; gap: 8px; padding: 5px 14px; border: 2px solid #1d0604; border-radius: 3px;
+            background: linear-gradient(180deg, #b32d1f 0%, #7d160d 55%, #5c0e08 100%);
+            box-shadow: inset 0 0 0 1px #c9a24a, inset 0 6px 8px rgba(255, 140, 100, .22), 0 2px 4px rgba(40, 20, 0, .5);
         }
-        body.design-wow .countdown-label { color: #d9b46a; }
+        body.design-wow .cutoff-label { color: var(--wow-cream); text-shadow: 0 1px 0 #000; }
+        body.design-wow .cutoff-value { min-width: 30px; font-family: var(--wow-serif); font-size: 26px; color: #fff1c1; text-shadow: 0 1px 0 #000; }
+
+        /* 마감 카운트다운: 타이틀 바와 같은 어두운 금속 판 + 금빛 숫자 */
+        body.design-wow .deadline-text { border: 1px solid var(--wow-gold); border-radius: 4px; background: #1b1b1b; color: var(--wow-cream); }
+        body.design-wow .deadline-countdown {
+            padding: 12px 0; border: 2px solid #0b0b0b; border-radius: 4px;
+            background: linear-gradient(180deg, #4a4a4a 0%, #262626 45%, #131313 100%);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 0 16px rgba(0, 0, 0, .6), 0 2px 5px rgba(40, 20, 0, .5);
+        }
+        body.design-wow .countdown-value { font-family: var(--wow-serif); color: var(--wow-gold-hi); text-shadow: 0 2px 0 #000, 0 0 10px rgba(246, 227, 166, .35); }
+        body.design-wow .countdown-label { color: #c9a24a; }
         body.design-wow .countdown-ended { font-family: var(--wow-serif); color: var(--wow-gold-hi); }
 
-        /* QR 영역은 양피지 두루마리 느낌 (안내 문구 기본색이 어두운 색이라 밝은 바탕을 사용) */
+        /* QR 영역: 밝은 양피지 판 + 금속 테두리 (안내 문구 기본색이 어두워서 밝은 바탕 유지) */
         body.design-wow .qr-section {
-            border: 3px solid transparent; border-radius: 6px;
+            border: 4px solid transparent; border-radius: 4px;
             background:
-                linear-gradient(180deg, #f6e9c4, #e3d09f) padding-box,
-                linear-gradient(135deg, #f4dea0, #8a6232 50%, #d9b46a) border-box;
-            box-shadow: inset 0 0 22px rgba(120, 80, 30, .35), 0 3px 8px rgba(0, 0, 0, .5);
+                var(--wow-paper-noise) padding-box,
+                linear-gradient(180deg, #f5e9c3, #e8d3a0) padding-box,
+                var(--wow-metal) border-box;
+            box-shadow: inset 0 0 0 1px #0b0b0b, inset 0 0 22px rgba(120, 70, 15, .4), 0 3px 8px rgba(0, 0, 0, .5);
         }
-        body.design-wow .qr-image { border: 4px solid #fffaf0; border-radius: 4px; box-shadow: 0 0 0 2px #6d4d2b; }
+        body.design-wow .qr-image { border: 3px solid #fffaf0; border-radius: 3px; box-shadow: 0 0 0 2px #3b2a15; }
         body.design-wow .qr-desc { font-family: 'Noto Serif KR', serif; font-weight: 700; }
 
         /* 배경 끄기: 카드는 유지하고 위젯 전체의 바깥 배경만 투명하게 처리 */
