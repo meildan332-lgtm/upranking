@@ -207,25 +207,25 @@
         .pinned-comment { border: 2px solid var(--accent-color, #00BFFF); background-color: var(--pinned-bg); box-shadow: none; }
 
         /* ===== 디자인1: 순위 · 프로필 · 닉네임 · 추천수만 표시 ===== */
-        body:not(.design-ios) .comment-box {
+        body:not(.design-ios):not(.design-wow) .comment-box {
             min-height: 76px;
             padding: 0 10px 0 0;
             border-radius: 10px;
             overflow: hidden;
             gap: 0;
         }
-        body:not(.design-ios) .rank-col {
+        body:not(.design-ios):not(.design-wow) .rank-col {
             width: auto;
             min-width: 34px;
             margin: 0 10px 0 22px;
             flex: 0 0 auto;
             order: 2;
         }
-        body:not(.design-ios) .rank-number {
+        body:not(.design-ios):not(.design-wow) .rank-number {
             font-size: 23px;
             font-weight: 800;
         }
-        body:not(.design-ios) .profile-pic {
+        body:not(.design-ios):not(.design-wow) .profile-pic {
             align-self: center;
             width: 76px;
             height: 76px;
@@ -239,21 +239,21 @@
             flex: 0 0 76px;
             order: 1;
         }
-        body:not(.design-ios) .info-col {
+        body:not(.design-ios):not(.design-wow) .info-col {
             min-width: 0;
             justify-content: center;
             flex: 1 1 auto;
             padding-left: 12px;
             order: 3;
         }
-        body:not(.design-ios) .nickname {
+        body:not(.design-ios):not(.design-wow) .nickname {
             font-size: 23px;
             line-height: 1.3;
             overflow: visible;
             text-overflow: clip;
             white-space: nowrap;
         }
-        body:not(.design-ios) .up-col {
+        body:not(.design-ios):not(.design-wow) .up-col {
             margin-left: 12px;
             padding-left: 8px;
             font-size: 22px;
@@ -264,7 +264,7 @@
             transform: translateX(-20px);
             order: 4;
         }
-        body:not(.design-ios) .up-col::before {
+        body:not(.design-ios):not(.design-wow) .up-col::before {
             content: "UP";
             order: 3;
             align-self: flex-end;
@@ -277,10 +277,10 @@
             line-height: 1;
             letter-spacing: 0.02em;
         }
-        body:not(.design-ios) .up-count {
+        body:not(.design-ios):not(.design-wow) .up-count {
             order: 2;
         }
-        body:not(.design-ios) .up-delta-slot {
+        body:not(.design-ios):not(.design-wow) .up-delta-slot {
             order: 1;
             display: inline-flex;
             align-items: center;
@@ -289,71 +289,71 @@
             line-height: 1;
             white-space: nowrap;
         }
-        body:not(.design-ios) .up-delta-slot .delta-arrow {
+        body:not(.design-ios):not(.design-wow) .up-delta-slot .delta-arrow {
             margin-right: 1px;
             font-size: 10px;
         }
-        body:not(.design-ios) .thumb-icon {
+        body:not(.design-ios):not(.design-wow) .thumb-icon {
             display: none;
         }
-        body:not(.design-ios) .userid,
-        body:not(.design-ios) .rank-delta-slot,
-        body:not(.design-ios) .rank-danger,
-        body:not(.design-ios) .highlight-badge {
+        body:not(.design-ios):not(.design-wow) .userid,
+        body:not(.design-ios):not(.design-wow) .rank-delta-slot,
+        body:not(.design-ios):not(.design-wow) .rank-danger,
+        body:not(.design-ios):not(.design-wow) .highlight-badge {
             display: none !important;
         }
-        body:not(.design-ios) .pinned-comment {
+        body:not(.design-ios):not(.design-wow) .pinned-comment {
             border: 1px solid var(--card-border);
             min-height: 76px;
         }
-        body:not(.design-ios):not(.theme-light) .pinned-comment {
+        body:not(.design-ios):not(.design-wow):not(.theme-light) .pinned-comment {
             background: #333;
             border-color: #777;
         }
-        body:not(.design-ios):not(.theme-light) .comment-box:not(.pinned-comment) {
+        body:not(.design-ios):not(.design-wow):not(.theme-light) .comment-box:not(.pinned-comment) {
             background: #000;
         }
-        body:not(.design-ios):not(.theme-light) .comment-box.grayed-out {
+        body:not(.design-ios):not(.design-wow):not(.theme-light) .comment-box.grayed-out {
             opacity: 1;
         }
-        body:not(.design-ios) .pinned-comment .profile-pic {
+        body:not(.design-ios):not(.design-wow) .pinned-comment .profile-pic {
             width: 76px;
             height: 76px;
             min-height: 0;
             flex-basis: 76px;
         }
-        body:not(.design-ios) .pinned-comment .rank-number,
-        body:not(.design-ios) .pinned-comment .nickname {
+        body:not(.design-ios):not(.design-wow) .pinned-comment .rank-number,
+        body:not(.design-ios):not(.design-wow) .pinned-comment .nickname {
             font-size: 23px;
         }
-        body:not(.design-ios) .pinned-comment .up-col {
+        body:not(.design-ios):not(.design-wow) .pinned-comment .up-col {
             font-size: 22px;
             min-width: 100px;
         }
-        body:not(.design-ios).theme-light .comment-box .up-col,
-        body:not(.design-ios).theme-light .comment-box .thumb-icon {
+        body:not(.design-ios):not(.design-wow).theme-light .comment-box .up-col,
+        body:not(.design-ios):not(.design-wow).theme-light .comment-box .thumb-icon {
             color: #1a1d29;
         }
-        body:not(.design-ios):not(.theme-light) .comment-box .up-col,
-        body:not(.design-ios):not(.theme-light) .comment-box .thumb-icon {
+        body:not(.design-ios):not(.design-wow):not(.theme-light) .comment-box .up-col,
+        body:not(.design-ios):not(.design-wow):not(.theme-light) .comment-box .thumb-icon {
             color: #fff;
         }
 
         /* 실제 순위 목록 안의 내 댓글은 강조 색상만 유지하고 다른 카드와 같은 크기로 표시 */
-        body:not(.design-ios) .pinned-comment.ranking-list-comment {
+        body:not(.design-ios):not(.design-wow) .pinned-comment.ranking-list-comment {
             min-height: 76px;
         }
-        body:not(.design-ios) .pinned-comment.ranking-list-comment .profile-pic {
+        body:not(.design-ios):not(.design-wow) .pinned-comment.ranking-list-comment .profile-pic {
             width: 76px;
             height: 76px;
             min-height: 0;
             flex-basis: 76px;
         }
-        body:not(.design-ios) .pinned-comment.ranking-list-comment .rank-number,
-        body:not(.design-ios) .pinned-comment.ranking-list-comment .nickname {
+        body:not(.design-ios):not(.design-wow) .pinned-comment.ranking-list-comment .rank-number,
+        body:not(.design-ios):not(.design-wow) .pinned-comment.ranking-list-comment .nickname {
             font-size: 23px;
         }
-        body:not(.design-ios) .pinned-comment.ranking-list-comment .up-col {
+        body:not(.design-ios):not(.design-wow) .pinned-comment.ranking-list-comment .up-col {
             font-size: 22px;
             min-width: 100px;
         }
@@ -576,6 +576,114 @@
             color: var(--accent-color, #FF3B30);
         }
 
+        /* ===== 디자인3: 월드 오브 워크래프트 스타일 (청동 프레임 + 심청색 + 양피지) ===== */
+        body.design-wow {
+            --wow-gold: #e9c46a; --wow-gold-hi: #fff1c1; --wow-cream: #f7ecd0;
+            --text-primary: #f7ecd0; --text-secondary: #d9c799; --text-muted: #b9a679;
+            --header-text-shadow: none;
+            --wow-serif: 'Cinzel', 'Noto Serif KR', serif;
+        }
+        body.design-wow #widget-container {
+            position: relative;
+            border: 7px solid transparent;
+            border-radius: 10px;
+            padding: 18px 16px 16px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(54, 168, 226, .38), transparent 62%) padding-box,
+                linear-gradient(180deg, #0c4d7a 0%, #08324f 55%, #061f36 100%) padding-box,
+                linear-gradient(135deg, #f4deA0 0%, #a97d42 24%, #5e4026 50%, #b88a4c 76%, #f4dea0 100%) border-box;
+            box-shadow: inset 0 0 0 1px rgba(255, 236, 170, .6), inset 0 0 44px rgba(0, 0, 0, .55), 0 0 0 2px #2a1a0e, 0 6px 18px rgba(0, 0, 0, .6);
+        }
+        /* 위/아래 중앙의 청동 뾰족 장식 (로고의 방위 장식) */
+        body.design-wow #widget-container::before,
+        body.design-wow #widget-container::after {
+            content: ""; position: absolute; left: 50%; width: 36px; height: 15px; margin-left: -18px; z-index: 2;
+            background: linear-gradient(90deg, #f6dc98, #a97d42 50%, #5e4026);
+        }
+        body.design-wow #widget-container::before { top: -21px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+        body.design-wow #widget-container::after { bottom: -21px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+        body.design-wow .widget-header { position: relative; justify-content: center; padding: 2px 0 10px; }
+        body.design-wow .widget-header::after {
+            content: ""; position: absolute; left: 6%; right: 6%; bottom: 2px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--wow-gold), transparent);
+        }
+        body.design-wow .widget-title {
+            font-family: var(--wow-serif); font-size: 29px; font-weight: 900; letter-spacing: .02em; text-align: center;
+            background: linear-gradient(180deg, #fffbe6 0%, #f2d98e 46%, #b98a48 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 0 #3a2410) drop-shadow(0 0 6px rgba(0, 0, 0, .6));
+        }
+
+        body.design-wow .comment-box {
+            min-height: 72px; padding: 0 14px 0 10px; gap: 12px; overflow: visible;
+            border: 2px solid transparent; border-radius: 6px;
+            background:
+                linear-gradient(180deg, rgba(8, 24, 42, .94), rgba(4, 13, 24, .97)) padding-box,
+                linear-gradient(135deg, #d9b46a, #6d4d2b 45%, #c9a15a) border-box;
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, .6), 0 3px 8px rgba(0, 0, 0, .5);
+        }
+        body.design-wow .rank-col { width: 40px; flex: 0 0 40px; margin: 0; }
+        body.design-wow .rank-number {
+            display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%;
+            font-family: var(--wow-serif); font-size: 20px; font-weight: 800; color: #2b1a0b;
+            background: radial-gradient(circle at 35% 30%, #fff1c1, #d9b46a 55%, #8a6232);
+            box-shadow: 0 0 0 2px #4b3320, 0 0 0 3px var(--wow-gold), 0 2px 5px rgba(0, 0, 0, .6);
+        }
+        body.design-wow .rank-number.rank-change { background: #0b2238; box-shadow: 0 0 0 2px #4b3320, 0 0 0 3px var(--wow-gold); }
+        body.design-wow .profile-pic {
+            width: 58px; height: 58px; flex: 0 0 58px; margin: 0; border-radius: 4px; object-fit: cover; background: #10283f;
+            border: 2px solid #c9a15a; box-shadow: 0 0 0 1px #3a2410, inset 0 0 6px rgba(0, 0, 0, .5);
+        }
+        body.design-wow .info-col { min-width: 0; }
+        body.design-wow .nickname {
+            font-size: 22px; font-weight: 700; color: var(--wow-cream); white-space: nowrap;
+            text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .8);
+        }
+        body.design-wow .userid,
+        body.design-wow .rank-delta-slot,
+        body.design-wow .rank-danger,
+        body.design-wow .highlight-badge { display: none !important; }
+        body.design-wow .up-col {
+            margin-left: auto; min-width: 96px; justify-content: flex-end; gap: 3px;
+            font-family: var(--wow-serif); font-size: 25px; font-weight: 800; color: var(--wow-gold-hi); text-shadow: 0 1px 0 #000, 0 0 8px rgba(233, 196, 106, .35);
+        }
+        body.design-wow .up-col::before { content: "UP"; order: 3; align-self: flex-end; margin-bottom: 3px; font-size: 10px; font-weight: 800; color: #d9b46a; }
+        body.design-wow .up-count { order: 2; }
+        body.design-wow .up-delta-slot { order: 1; font-size: 12px; }
+        body.design-wow .thumb-icon { display: none; }
+
+        /* 내 댓글 / 고정 댓글: 포인트 색상으로 빛나는 금테 */
+        body.design-wow .pinned-comment {
+            background:
+                linear-gradient(180deg, rgba(var(--accent-color-rgb), .3), rgba(4, 13, 24, .97)) padding-box,
+                linear-gradient(135deg, #fff1c1, #e9c46a 40%, #a97d42) border-box;
+            box-shadow: inset 0 0 14px rgba(0, 0, 0, .5), 0 0 14px rgba(var(--accent-color-rgb), .55), 0 3px 8px rgba(0, 0, 0, .5);
+        }
+
+        body.design-wow .cutoff-row::before { background: var(--wow-gold); }
+        body.design-wow .cutoff-row::after { border-radius: 0; transform: rotate(45deg); background: var(--wow-gold); }
+        body.design-wow .cutoff-label { color: var(--text-secondary); }
+        body.design-wow .cutoff-value { font-family: var(--wow-serif); }
+
+        body.design-wow .deadline-text { border: 1px solid var(--wow-gold); border-radius: 4px; background: rgba(4, 13, 24, .8); }
+        body.design-wow .countdown-value {
+            font-family: var(--wow-serif); color: var(--wow-gold-hi); text-shadow: 0 2px 0 #3a2410, 0 0 10px rgba(233, 196, 106, .45);
+        }
+        body.design-wow .countdown-label { color: #d9b46a; }
+        body.design-wow .countdown-ended { font-family: var(--wow-serif); color: var(--wow-gold-hi); }
+
+        /* QR 영역은 양피지 두루마리 느낌 (안내 문구 기본색이 어두운 색이라 밝은 바탕을 사용) */
+        body.design-wow .qr-section {
+            border: 3px solid transparent; border-radius: 6px;
+            background:
+                linear-gradient(180deg, #f6e9c4, #e3d09f) padding-box,
+                linear-gradient(135deg, #f4dea0, #8a6232 50%, #d9b46a) border-box;
+            box-shadow: inset 0 0 22px rgba(120, 80, 30, .35), 0 3px 8px rgba(0, 0, 0, .5);
+        }
+        body.design-wow .qr-image { border: 4px solid #fffaf0; border-radius: 4px; box-shadow: 0 0 0 2px #6d4d2b; }
+        body.design-wow .qr-desc { font-family: 'Noto Serif KR', serif; font-weight: 700; }
+
         /* 배경 끄기: 카드는 유지하고 위젯 전체의 바깥 배경만 투명하게 처리 */
         body.background-off #widget-container {
             background: transparent !important;
@@ -755,6 +863,14 @@ function applyAccentColor(colorKey) {
 
 function applyDesignPreset(designKey) {
     document.body.classList.toggle('design-ios', designKey === 'ios');
+    document.body.classList.toggle('design-wow', designKey === 'wow');
+    if (designKey === 'wow' && !document.getElementById('wow-fonts')) {
+        const link = document.createElement('link');
+        link.id = 'wow-fonts';
+        link.rel = 'stylesheet';
+        link.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Serif+KR:wght@700;900&display=swap';
+        document.head.appendChild(link);
+    }
 }
 
 function applyThemePreset(themeKey) {
@@ -851,6 +967,7 @@ function setupWidgetUI(urlParams) {
     applyFontPreset(font);
     applyDesignPreset(design);
     applyThemePreset(theme);
+    if (design === 'wow') document.body.classList.remove('theme-light'); // 와우 디자인은 고정 톤
     document.body.classList.toggle('background-off', background === 'off');
     applyAccentColor(color);
     document.body.classList.toggle('layout-horizontal', horizontalLayout);
