@@ -1087,7 +1087,101 @@
         body.design-wow.theme-light .cutoff-value {color:#704b1e;text-shadow:none;}
         body.design-wow.theme-light .update-time {color:#6f5737;text-shadow:none;}
 
-    </style>
+    
+/* ===== 디자인3 다크모드: WoW 초상화 + 순위 배지 (상태바 제거) ===== */
+body.design-wow:not(.theme-light) .comment-box {
+    position: relative;
+    min-height: 78px;
+    padding: 9px 13px 9px 12px;
+    gap: 0;
+    overflow: visible;
+    border: 1px solid #75664e;
+    border-radius: 4px;
+    background:
+      linear-gradient(180deg,rgba(83,66,48,.96),rgba(36,29,23,.98));
+    box-shadow:
+      inset 0 1px rgba(255,231,187,.14),
+      inset 0 0 0 1px rgba(0,0,0,.55),
+      0 2px 5px rgba(0,0,0,.48);
+}
+body.design-wow:not(.theme-light) .rank-col {
+    position: absolute;
+    z-index: 4;
+    left: 9px;
+    top: 50%;
+    transform: translateY(13px);
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #b5a17b;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 25%,#625743 0%,#30291f 56%,#171511 100%);
+    box-shadow:
+      0 0 0 2px #17130f,
+      inset 0 1px 2px rgba(255,239,204,.32),
+      0 2px 4px rgba(0,0,0,.85);
+}
+body.design-wow:not(.theme-light) .rank-col > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+body.design-wow:not(.theme-light) .rank-number {
+    color: #eee1c3;
+    font-family: Georgia,'Noto Serif KR',serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 1px 2px #000;
+}
+body.design-wow:not(.theme-light) .rank-danger,
+body.design-wow:not(.theme-light) .rank-delta-slot {
+    display: none !important;
+}
+body.design-wow:not(.theme-light) .profile-pic {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    margin: 0 14px 0 5px;
+    border: 3px solid #a18c66;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #17130f;
+    box-shadow:
+      0 0 0 2px #17130f,
+      inset 0 0 0 1px rgba(255,240,205,.3),
+      0 2px 5px rgba(0,0,0,.8);
+}
+body.design-wow:not(.theme-light) .info-col {
+    min-width: 0;
+    gap: 3px;
+}
+body.design-wow:not(.theme-light) .nickname {
+    color: #f0e3c8;
+    text-shadow: 0 1px 2px #000;
+}
+body.design-wow:not(.theme-light) .userid {
+    color: #c2b18f;
+}
+body.design-wow:not(.theme-light) .up-col {
+    margin-left: 10px;
+    white-space: nowrap;
+    color: #e0c27a !important;
+    text-shadow: 0 1px 2px #000;
+}
+body.design-wow:not(.theme-light) .pinned-comment {
+    border-color: #d0ad61 !important;
+    background: linear-gradient(180deg,rgba(103,79,42,.98),rgba(48,37,23,.99)) !important;
+}
+body.design-wow:not(.theme-light) .pinned-comment .rank-col {
+    border-color: #e1c47c;
+}
+
+</style>
 </head>
 <body>
     <div id="scale-stage">
