@@ -878,6 +878,215 @@
         body.design-wow.theme-light .qr-desc {color:#493722;}
         body.design-wow.theme-light .cutoff-value {color:#68491f;text-shadow:none;}
 
+
+        /* ===== 디자인3: WoW 설정창 스타일 리파인 ===== */
+        body.design-wow {
+            --wow-gold:#e1bd55;
+            --wow-gold-soft:#a88b48;
+            --wow-border:#77634b;
+            --wow-border-hi:#b49a70;
+            --wow-panel:rgba(37,29,23,.94);
+            --wow-panel-deep:rgba(17,15,14,.96);
+            --wow-text:#e7d8b6;
+            --text-primary:#eee3cf;
+            --text-secondary:#c7b796;
+            --text-muted:#9e8b6c;
+            --container-bg:rgba(34,26,21,.90);
+            --card-bg:linear-gradient(180deg,rgba(70,53,40,.94),rgba(37,29,24,.96));
+            --card-border:#78644b;
+            --card-shadow:rgba(0,0,0,.55);
+            --deadline-bg:linear-gradient(180deg,#493a2c,#211a16);
+            --pinned-bg:linear-gradient(180deg,#55452b,#30251b);
+            --qr-bg:linear-gradient(180deg,#30271f,#1c1713);
+            --qr-border:#8e744b;
+            --qr-desc-color:#e2d2ae;
+            --header-text-shadow:0 1px 3px #000;
+            --update-text-shadow:0 1px 3px #000;
+        }
+        body.design-wow #widget-container {
+            position:relative;
+            isolation:isolate;
+            overflow:hidden;
+            padding:18px;
+            border:2px solid #6e5b45;
+            border-radius:7px;
+            background:
+              linear-gradient(180deg,rgba(75,57,43,.42),rgba(16,14,13,.22) 22%,rgba(17,14,12,.62)),
+              linear-gradient(135deg,#33271f,#171412 55%,#302116);
+            box-shadow:
+              inset 0 1px 0 rgba(255,231,185,.26),
+              inset 0 0 0 1px #100d0b,
+              inset 0 0 0 4px rgba(130,105,72,.24),
+              0 5px 16px rgba(0,0,0,.62);
+        }
+        body.design-wow #widget-container::before {
+            content:"";
+            position:absolute;
+            inset:5px;
+            border:1px solid rgba(185,153,101,.55);
+            border-radius:3px;
+            box-shadow:inset 0 1px rgba(255,230,185,.08),0 0 0 1px rgba(0,0,0,.65);
+            pointer-events:none;
+            z-index:3;
+            background:
+              linear-gradient(90deg,rgba(213,177,116,.05),transparent 12%,transparent 88%,rgba(213,177,116,.05));
+        }
+        body.design-wow #widget-container::after {
+            content:"";
+            position:absolute;
+            inset:0;
+            z-index:2;
+            pointer-events:none;
+            opacity:.6;
+            background:
+              repeating-linear-gradient(90deg,transparent 0 18px,rgba(191,157,104,.18) 18px 19px,transparent 19px 21px) top 2px left 12px/calc(100% - 24px) 2px no-repeat,
+              repeating-linear-gradient(90deg,transparent 0 18px,rgba(191,157,104,.18) 18px 19px,transparent 19px 21px) bottom 2px left 12px/calc(100% - 24px) 2px no-repeat;
+        }
+        body.design-wow #widget-container > * {position:relative;z-index:1;}
+        body.design-wow .widget-header {
+            padding:5px 9px 10px;
+            margin:0 0 4px;
+            border-top:1px solid rgba(182,151,101,.55);
+            border-bottom:1px solid rgba(182,151,101,.55);
+            background:linear-gradient(90deg,transparent,rgba(139,104,62,.2) 12%,rgba(139,104,62,.2) 88%,transparent);
+            align-items:center;
+        }
+        body.design-wow .widget-title {
+            color:#e7c86b;
+            font-family:'Noto Serif KR',Georgia,serif;
+            font-size:24px;
+            letter-spacing:.035em;
+            text-shadow:0 1px 2px #000,0 0 5px rgba(226,187,83,.2);
+        }
+        body.design-wow .deadline-text {
+            padding:4px 9px;
+            border:1px solid #8a7049;
+            border-radius:3px;
+            color:#e9d9b6;
+            background:linear-gradient(180deg,#4b3929,#211915);
+            box-shadow:inset 0 1px rgba(255,235,193,.18),0 1px 2px #000;
+        }
+        body.design-wow .comment-box {
+            min-height:76px;
+            padding-top:10px;
+            padding-bottom:10px;
+            border:1px solid #766047;
+            border-radius:4px;
+            background:
+              linear-gradient(180deg,rgba(83,64,48,.9),rgba(39,30,24,.96));
+            box-shadow:inset 0 1px rgba(255,231,191,.13),inset 0 0 0 1px rgba(0,0,0,.62),0 2px 5px rgba(0,0,0,.42);
+        }
+        body.design-wow .comment-box::after {
+            inset:2px;
+            border:1px solid rgba(193,160,103,.18);
+            border-radius:2px;
+        }
+        body.design-wow .rank-col {
+            border-right:1px solid rgba(183,151,99,.35);
+            margin-right:12px;
+        }
+        body.design-wow .rank-number {
+            color:#e4c45e;
+            font-family:Georgia,serif;
+            text-shadow:0 1px 2px #000;
+        }
+        body.design-wow .nickname {
+            color:#f0e5d0;
+            text-shadow:0 1px 2px #000;
+        }
+        body.design-wow .userid,
+        body.design-wow .post-date {color:#c4b293;}
+        body.design-wow .profile-pic {
+            border:2px solid #806b4d;
+            border-radius:3px;
+            box-shadow:0 0 0 1px #17120e,0 1px 3px #000;
+        }
+        body.design-wow .up-col,
+        body.design-wow .thumb-icon {
+            color:#e1bd55!important;
+            text-shadow:0 1px 2px #000;
+        }
+        body.design-wow .pinned-comment {
+            border:2px solid #c4a14e!important;
+            background:linear-gradient(180deg,#66502d,#3d2d1c)!important;
+            box-shadow:inset 0 1px rgba(255,226,157,.25),0 0 7px rgba(206,164,73,.2);
+        }
+        body.design-wow .pinned-comment .rank-number,
+        body.design-wow .pinned-comment .nickname,
+        body.design-wow .pinned-comment .up-col {color:#ffe49a!important;}
+        body.design-wow .highlight-badge {
+            color:#fff0c7;
+            background:linear-gradient(#8e2920,#57140f);
+            border:1px solid #c28b48;
+            border-radius:3px;
+            box-shadow:inset 0 1px rgba(255,220,165,.2),0 1px 2px #000;
+        }
+        body.design-wow .qr-section {
+            border:1px solid #826b4b;
+            border-radius:4px;
+            background:linear-gradient(180deg,#3b2d22,#211a15);
+            box-shadow:inset 0 1px rgba(255,229,184,.12),inset 0 0 0 2px rgba(0,0,0,.4),0 3px 7px #000;
+            padding:12px;
+        }
+        body.design-wow .qr-image {
+            border:2px solid #a88b54;
+            border-radius:3px;
+            box-shadow:0 0 0 1px #17110c,0 2px 4px #000;
+        }
+        body.design-wow .qr-desc {color:#e6d5b4;}
+        body.design-wow .cutoff-row::before {background:#a98b4f;}
+        body.design-wow .cutoff-row::after {background:#e2bd55;border:1px solid #5b4527;}
+        body.design-wow .cutoff-value {color:#f0d27b;text-shadow:0 1px 2px #000;}
+        body.design-wow .update-time {color:#b9a783;text-shadow:0 1px 2px #000;}
+
+        /* 라이트: WoW 구형 설정창의 따뜻한 갈색 패널과 금속 프레임 */
+        body.design-wow.theme-light {
+            --text-primary:#4b3827;
+            --text-secondary:#665039;
+            --text-muted:#80694b;
+            --container-bg:rgba(206,185,151,.94);
+            --card-bg:linear-gradient(180deg,rgba(231,215,184,.97),rgba(204,181,143,.97));
+            --card-border:#8c7654;
+            --card-shadow:rgba(55,36,18,.25);
+            --deadline-bg:linear-gradient(180deg,#e4d1aa,#bfa47a);
+            --pinned-bg:linear-gradient(180deg,#f0dfb5,#d5bb86);
+            --qr-bg:linear-gradient(180deg,#e5d2a9,#c8ad7d);
+            --qr-border:#8b7049;
+            --qr-desc-color:#4b3827;
+            --header-text-shadow:none;
+            --update-text-shadow:none;
+        }
+        body.design-wow.theme-light #widget-container {
+            border-color:#4a4032;
+            background:
+              linear-gradient(180deg,rgba(255,245,220,.22),rgba(102,76,43,.12)),
+              linear-gradient(135deg,#d7c39d,#b99b6d 55%,#d0b88d);
+            box-shadow:inset 0 1px rgba(255,255,255,.42),inset 0 0 0 1px #5b4a34,inset 0 0 0 4px rgba(65,49,31,.24),0 5px 16px rgba(0,0,0,.3);
+        }
+        body.design-wow.theme-light #widget-container::before {border-color:rgba(75,58,37,.7);box-shadow:inset 0 1px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.12);}
+        body.design-wow.theme-light .widget-header {border-color:rgba(94,70,41,.45);background:linear-gradient(90deg,transparent,rgba(110,79,42,.12),transparent);}
+        body.design-wow.theme-light .widget-title {color:#5b3d1d;text-shadow:0 1px rgba(255,255,255,.45);}
+        body.design-wow.theme-light .deadline-text {color:#4c3824;background:linear-gradient(180deg,#ead8b2,#c7aa7a);border-color:#8c7049;box-shadow:inset 0 1px #fff5dd,0 1px 2px rgba(65,44,21,.25);}
+        body.design-wow.theme-light .comment-box {background:linear-gradient(180deg,#e8d7b6,#cdb58a);border-color:#8b714e;box-shadow:inset 0 1px rgba(255,255,255,.55),inset 0 0 0 1px rgba(76,54,29,.15),0 2px 4px rgba(65,44,21,.2);}
+        body.design-wow.theme-light .comment-box::after {border-color:rgba(96,69,39,.22);}
+        body.design-wow.theme-light .rank-col {border-color:rgba(93,68,39,.3);}
+        body.design-wow.theme-light .rank-number {color:#75501f;text-shadow:0 1px rgba(255,255,255,.4);}
+        body.design-wow.theme-light .nickname {color:#3f2d1d;text-shadow:none;}
+        body.design-wow.theme-light .userid,
+        body.design-wow.theme-light .post-date {color:#705a3d;}
+        body.design-wow.theme-light .profile-pic {border-color:#8c7149;box-shadow:0 0 0 1px #f1e2c3;}
+        body.design-wow.theme-light .up-col,
+        body.design-wow.theme-light .thumb-icon {color:#805b22!important;text-shadow:none;}
+        body.design-wow.theme-light .pinned-comment {background:linear-gradient(180deg,#f2e2ba,#d9bf89)!important;border-color:#a17a37!important;}
+        body.design-wow.theme-light .pinned-comment .rank-number,
+        body.design-wow.theme-light .pinned-comment .nickname,
+        body.design-wow.theme-light .pinned-comment .up-col {color:#503719!important;}
+        body.design-wow.theme-light .qr-section {background:linear-gradient(180deg,#e8d8b6,#cdb58a);border-color:#8b714e;box-shadow:inset 0 1px #fff4dc,0 2px 5px rgba(65,44,21,.2);}
+        body.design-wow.theme-light .qr-image {border-color:#80633c;box-shadow:0 0 0 1px #f1e2c3;}
+        body.design-wow.theme-light .qr-desc {color:#4b3827;}
+        body.design-wow.theme-light .cutoff-value {color:#704b1e;text-shadow:none;}
+        body.design-wow.theme-light .update-time {color:#6f5737;text-shadow:none;}
+
     </style>
 </head>
 <body>
