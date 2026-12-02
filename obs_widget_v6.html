@@ -1308,7 +1308,7 @@ async function fetchRealComments() {
     try {
         const cleanUrl = targetUrl.split('#')[0];
         const highlightParam = targetCommentId ? `&highlight=${encodeURIComponent(targetCommentId)}` : '';
-        const apiUrl = `/api/comment?url=${encodeURIComponent(cleanUrl)}${highlightParam}&_=${Date.now()}`;
+        const apiUrl = `/api/comment?url=${encodeURIComponent(cleanUrl)}${highlightParam}&_=${Math.floor(Date.now() / 5000)}`;
 
         const response = await fetch(apiUrl, { cache: 'no-store' });
         if (!response.ok) {

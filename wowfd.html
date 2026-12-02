@@ -473,7 +473,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList
 /* ───── 데이터 가져오기 ───── */
 async function tick(){
   try {
-    const res = await fetch(`/api/comment?url=${encodeURIComponent(POST_URL)}&_=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`/api/comment?url=${encodeURIComponent(POST_URL)}&_=${Math.floor(Date.now() / 5000)}`, { cache: 'no-store' });
     if (!res.ok) {
       let m = `서버 오류 (${res.status})`;
       try { const j = await res.json(); if (j.error) m += ': ' + j.error; } catch(_) {}
