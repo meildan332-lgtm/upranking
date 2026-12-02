@@ -62,6 +62,7 @@
   .bd.tank{--c:#3b8bff}.bd.deal{--c:#ff5a5f}.bd.heal{--c:#2fb36b}
   .bd.sec{opacity:.55}
   .row[hidden]{display:none}
+  #pinned .rk{display:none}
   .sec-title{font-size:12px;color:var(--accent);margin:4px 2px 8px;font-weight:700;display:none}
   #pinned:not(:empty) + .sep{display:block}
   .sep{display:none;height:1px;background:var(--line);margin:10px 0 12px}
@@ -404,7 +405,7 @@ function render(list, animate = true){
   const pinHtml = pinnedItems.map(c => {
     const up = c.prevC ? `${c.prevC.rank}위 ${esc(c.prevC.nick)}${wa(c.prevC.nick)} <span class="u">${fmt(c.prevC.up - c.up)}표</span>` : '현재 <span class="u">1위</span>';
     const dn = c.nextC ? `${c.nextC.rank}위 ${esc(c.nextC.nick)}${wa(c.nextC.nick)} <span class="d">${fmt(c.up - c.nextC.up)}표</span>` : '마지막 순위';
-    return `<div class="pl"><b>${esc(c.nick)}</b> · ${up} · ${dn}</div>`;
+    return `<div class="pl">${pinnedItems.length > 1 ? `<b>${esc(c.nick)}</b> · ` : ''}${up} · ${dn}</div>`;
   }).join('');
   const pinfo = document.getElementById('pinfo');
   if (pinfo.dataset.sig !== pinHtml) { pinfo.dataset.sig = pinHtml; pinfo.innerHTML = pinHtml; }
