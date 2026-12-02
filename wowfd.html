@@ -73,7 +73,10 @@
   .row.moving{position:relative;z-index:2;box-shadow:var(--shadow)}
   .main{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 8px;min-height:62px}
   .star{flex:none;width:32px;height:32px;border:0;background:none;color:var(--dim);font-size:18px;cursor:pointer;line-height:1;border-radius:50%}
+  .star svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:transform .15s}
   .star:hover{color:var(--accent)}
+  .star:hover svg{transform:scale(1.12)}
+  .row.pinned .star svg{fill:currentColor}
   .row.pinned .star{color:var(--accent)}
   .rk{flex:none;width:46px;text-align:center}
   .rk b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
@@ -97,6 +100,11 @@
 
   .detail{display:none;padding:0 18px 16px 66px}
   .row.open .detail{display:block}
+  .pinfo{display:flex;flex-direction:column;gap:6px;margin:0 4px 10px}
+  .pinfo:empty{display:none}
+  .pl{font-size:13.5px;color:var(--sub);line-height:1.5}
+  .pl b{color:var(--ink)}
+  .pl .u{color:var(--up);font-weight:700} .pl .d{color:var(--down);font-weight:700}
   .gaps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
   .g{font-size:12px;padding:4px 12px;border-radius:999px;background:var(--btn);border:1px solid var(--btn-line);color:var(--sub)}
   .g b{font-weight:800}
@@ -140,6 +148,7 @@
   </header>
   <div class="tabs" id="tabs"></div>
   <input class="search" id="q" type="search" placeholder="닉네임 검색" autocomplete="off">
+  <div class="pinfo" id="pinfo"></div>
   <div class="list" id="pinned"></div>
   <div class="sep"></div>
   <div class="list" id="list"><div class="msg">순위를 불러오는 중입니다…</div></div>
@@ -260,7 +269,7 @@ function makeRow(c){
   el.dataset.id = c.id;
   el.innerHTML = `
     <div class="main">
-      <button class="star" title="상단 고정">☆</button>
+      <button class="star" title="상단 고정"><svg viewBox="0 0 24 24"><path d="M12 3.6c.4 0 .7.2.9.6l2.1 4.3 4.7.7c.8.1 1.1 1.1.5 1.7l-3.4 3.3.8 4.7c.1.8-.7 1.3-1.4.9L12 17.6l-4.2 2.2c-.7.4-1.5-.1-1.4-.9l.8-4.7-3.4-3.3c-.6-.6-.3-1.6.5-1.7l4.7-.7 2.1-4.3c.2-.4.5-.6.9-.6z"/></svg></button>
       <div class="rk"><b></b><span class="rd n"></span></div>
       <img class="av" alt="" referrerpolicy="no-referrer">
       <div class="who"><div class="nickline"><span class="nick"></span><span class="badges"></span></div></div>
@@ -345,7 +354,6 @@ function fillRow(el, c, now){
     d.textContent = JSON.stringify(c.raw, null, 1);
   }
   el.classList.toggle('pinned', pins.includes(c.id));
-  el.querySelector('.star').textContent = pins.includes(c.id) ? '★' : '☆';
 }
 
 const prows = new Map();   // 고정 영역용 복제 행 (id -> {el})
@@ -387,6 +395,13 @@ function render(list, animate = true){
   syncMap(prows, pinnedItems, now);
   for (const c of list) rows.get(c.id).el.hidden = !visible(c);
   renderTabs(list);
+  const pinHtml = pinnedItems.map(c => {
+    const up = c.prevC ? `${c.prevC.rank}위 ${esc(c.prevC.nick)}와 <span class="u">${fmt(c.prevC.up - c.up)}표</span>` : '현재 <span class="u">1위</span>';
+    const dn = c.nextC ? `${c.nextC.rank}위 ${esc(c.nextC.nick)}와 <span class="d">${fmt(c.up - c.nextC.up)}표</span>` : '마지막 순위';
+    return `<div class="pl"><b>${esc(c.nick)}</b> ${c.rank}위 · ${up} · ${dn}</div>`;
+  }).join('');
+  const pinfo = document.getElementById('pinfo');
+  if (pinfo.dataset.sig !== pinHtml) { pinfo.dataset.sig = pinHtml; pinfo.innerHTML = pinHtml; }
 
   const msg = $list.querySelector('.msg'); if (msg) msg.remove();
   placeIn($list, list.map(c => c.id), rows);
