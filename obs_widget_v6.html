@@ -707,13 +707,17 @@
             justify-content: center;
         }
         html body.design-wow #comment-list .rank-number {
-            color: var(--wow-gold);
+            color: var(--accent-color, var(--text-primary));
             font-size: 24px;
             font-weight: 800;
             text-shadow: 1px 1px 0 #000, 0 0 6px rgba(0, 0, 0, 0.9);
         }
+        html body.design-wow.accent-none #comment-list .rank-number {
+            color: var(--text-primary);
+        }
         html body.design-wow #comment-list .rank-number.rank-change { font-size: 15px !important; }
-        html body.design-wow #comment-list .rank-number.rank-change-up { color: var(--wow-gold) !important; }
+        html body.design-wow #comment-list .rank-number.rank-change-up { color: var(--accent-color, var(--text-primary)) !important; }
+        html body.design-wow.accent-none #comment-list .rank-number.rank-change-up { color: var(--text-primary) !important; }
         html body.design-wow #comment-list .rank-number.rank-change-down { color: #ff5252 !important; }
         html body.design-wow #comment-list .profile-pic {
             order: 2;
@@ -758,19 +762,23 @@
             margin: 0 0 0 10px;
             padding: 0;
             transform: none;
-            color: var(--wow-gold);
+            color: var(--accent-color, var(--text-primary));
             font-size: 23px;
             text-shadow: 1px 1px 0 #000, 0 0 6px rgba(0, 0, 0, 0.9);
+        }
+        html body.design-wow.accent-none #comment-list .up-col {
+            color: var(--text-primary);
         }
         html body.design-wow #comment-list .up-col::before {
             color: var(--text-secondary);
             text-shadow: 1px 1px 0 #000;
         }
-        html body.design-wow #comment-list .up-delta-slot .delta-up { color: var(--wow-gold); }
+        html body.design-wow #comment-list .up-delta-slot .delta-up { color: var(--accent-color, var(--text-primary)); }
+        html body.design-wow.accent-none #comment-list .up-delta-slot .delta-up { color: var(--text-primary); }
 
         /* 내 댓글 / 고정 댓글 */
         html body.design-wow #comment-list .pinned-comment {
-            border: 2px solid var(--accent-color, var(--wow-gold));
+            border: 2px solid var(--accent-color, var(--wow-metal-hi));
             background:
                 linear-gradient(180deg, rgba(var(--accent-color-rgb), 0.24), rgba(var(--accent-color-rgb), 0.08)),
                 linear-gradient(180deg, rgba(25, 27, 35, 0.90), rgba(11, 12, 16, 0.94));
@@ -779,9 +787,17 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.26),
                 0 0 12px rgba(var(--accent-color-rgb), 0.35);
         }
-        html body.design-wow #comment-list .pinned-comment .rank-number { color: var(--wow-gold); }
+        html body.design-wow.accent-none #comment-list .pinned-comment {
+            border-color: var(--wow-metal-hi);
+            box-shadow:
+                0 0 0 1px #000,
+                inset 0 1px 0 rgba(255, 255, 255, 0.26);
+        }
+        html body.design-wow #comment-list .pinned-comment .rank-number { color: var(--accent-color, var(--text-primary)); }
+        html body.design-wow.accent-none #comment-list .pinned-comment .rank-number { color: var(--text-primary); }
         html body.design-wow #comment-list .pinned-comment .nickname { color: #fff; }
-        html body.design-wow #comment-list .pinned-comment .up-col { color: var(--wow-gold); }
+        html body.design-wow #comment-list .pinned-comment .up-col { color: var(--accent-color, var(--text-primary)); }
+        html body.design-wow.accent-none #comment-list .pinned-comment .up-col { color: var(--text-primary); }
 
         /* 커트라인 밖 */
         html body.design-wow #comment-list .comment-box.grayed-out {
@@ -832,7 +848,8 @@
             color: var(--wow-gold) !important;
             text-shadow: 1px 1px 0 #000;
         }
-        </style>
+        
+    </style>
 </head>
 <body>
     <div id="scale-stage">
