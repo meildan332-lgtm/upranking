@@ -449,8 +449,9 @@
         .rank-gap-line { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
         .rank-gap-line .rg-item { display: inline-flex; align-items: center; gap: 6px; }
         .rank-gap-line .rg-up, .rank-gap-line .rg-down { display: inline-flex; align-items: center; gap: 3px; font-size: 17px; }
-        .rank-gap-line .rg-ico { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-        .rank-gap-line .rg-up, .rank-gap-line .rg-down { font-weight: 900; color: var(--accent-color, #FF1744); }
+        .rank-gap-line .rg-ico { width: 13px; height: 13px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+        .rank-gap-line .rg-up { font-weight: 900; color: #FF3B30 !important; }
+        .rank-gap-line .rg-down { font-weight: 900; color: #0A84FF !important; }
 
         /* 너비(%)는 JS에서 댓글 카드 가로폭(=이 섹션의 폭) 기준으로 지정됨 */
         .qr-image { position: relative; width: 100%; aspect-ratio: 1 / 1; background-color: white; padding: 10px; border-radius: 8px; box-sizing: border-box; flex-shrink: 0; margin: 0 auto; }
@@ -1640,8 +1641,8 @@ function renderRankGap(targets, ranked) {
         const me = upOf(comment);
         const prev = ranked[rank - 2];
         const next = ranked[rank];
-        const ARROW_UP = '<svg class="rg-ico" viewBox="0 0 24 24" aria-label="위"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-        const ARROW_DOWN = '<svg class="rg-ico" viewBox="0 0 24 24" aria-label="아래"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
+        const ARROW_UP = '<svg class="rg-ico" viewBox="0 0 24 24" aria-label="위"><path d="M12 4 21 19H3z"/></svg>';
+        const ARROW_DOWN = '<svg class="rg-ico" viewBox="0 0 24 24" aria-label="아래"><path d="M12 20 3 5h18z"/></svg>';
         const up = prev
             ? `<span class="rg-item">${rank - 1}위 <span class="rg-up">${ARROW_UP}${fmt(upOf(prev) - me)}표</span></span>`
             : '<span class="rg-item">현재 <span class="rg-up">1위</span></span>';
