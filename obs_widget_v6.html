@@ -1181,6 +1181,148 @@ body.design-wow:not(.theme-light) .pinned-comment .rank-col {
     border-color: #e1c47c;
 }
 
+
+/* ===== 디자인3 다크모드: 댓글은 독립 행, 초상화 왼쪽 / 정보 오른쪽 ===== */
+body.design-wow:not(.theme-light) #widget-container {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 10px !important;
+}
+body.design-wow:not(.theme-light) #widget-container::before,
+body.design-wow:not(.theme-light) #widget-container::after {
+    display: none !important;
+}
+body.design-wow:not(.theme-light) #ranking-section {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+body.design-wow:not(.theme-light) #comment-list {
+    gap: 7px !important;
+}
+body.design-wow:not(.theme-light) #comment-list .comment-box {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    min-height: 76px !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 10px 7px 6px !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+body.design-wow:not(.theme-light) #comment-list .profile-pic {
+    position: relative !important;
+    z-index: 1;
+    order: 1 !important;
+    display: block !important;
+    flex: 0 0 62px !important;
+    width: 62px !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    aspect-ratio: 1 / 1;
+    margin: 0 13px 0 4px !important;
+    border: 3px solid #a99570 !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    background: #17130f !important;
+    box-shadow:
+      0 0 0 2px #17130f,
+      inset 0 0 0 1px rgba(255,240,205,.28),
+      0 2px 5px rgba(0,0,0,.8) !important;
+}
+body.design-wow:not(.theme-light) #comment-list .rank-col {
+    position: absolute !important;
+    z-index: 5 !important;
+    left: 0 !important;
+    bottom: 3px !important;
+    top: auto !important;
+    transform: none !important;
+    order: 0 !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    height: 31px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid #c0ad86 !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 35% 25%,#655a45 0%,#30291f 58%,#15120e 100%) !important;
+    box-shadow: 0 0 0 2px #17130f, inset 0 1px 2px rgba(255,239,204,.3), 0 2px 4px #000 !important;
+}
+body.design-wow:not(.theme-light) #comment-list .rank-number {
+    color: #f0e4c8 !important;
+    font-family: Georgia,'Noto Serif KR',serif !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 2px #000 !important;
+}
+body.design-wow:not(.theme-light) #comment-list .rank-delta-slot,
+body.design-wow:not(.theme-light) #comment-list .rank-danger {
+    display: none !important;
+}
+body.design-wow:not(.theme-light) #comment-list .info-col {
+    position: relative !important;
+    z-index: 1;
+    order: 2 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    gap: 3px !important;
+    justify-content: center !important;
+}
+body.design-wow:not(.theme-light) #comment-list .nickname {
+    color: #f0e3c8 !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+    text-shadow: 0 1px 2px #000 !important;
+}
+body.design-wow:not(.theme-light) #comment-list .userid {
+    display: none !important;
+}
+body.design-wow:not(.theme-light) #comment-list .up-col {
+    position: relative !important;
+    z-index: 1;
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin: 0 0 0 12px !important;
+    padding: 0 !important;
+    transform: none !important;
+    color: #e5c77f !important;
+    font-size: 20px !important;
+    white-space: nowrap !important;
+    text-shadow: 0 1px 2px #000 !important;
+}
+body.design-wow:not(.theme-light) #comment-list .up-col::before {
+    color: #c4ad7b !important;
+}
+body.design-wow:not(.theme-light) #comment-list .pinned-comment {
+    border: 1px solid rgba(190,155,83,.55) !important;
+    border-radius: 5px !important;
+    background: linear-gradient(90deg,rgba(91,69,37,.3),rgba(55,42,27,.16)) !important;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.25) !important;
+}
+body.design-wow:not(.theme-light) #comment-list .pinned-comment .profile-pic {
+    border-color: #d3b66f !important;
+}
+body.design-wow:not(.theme-light) #comment-list .pinned-comment .rank-col {
+    border-color: #e0c47c !important;
+}
+body.design-wow:not(.theme-light) #qr-column #qr-section {
+    /* QR 카드는 기존의 독립 패널 형태를 유지 */
+    border: 1px solid #826b4b;
+    border-radius: 4px;
+}
+
 </style>
 </head>
 <body>
