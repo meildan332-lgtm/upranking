@@ -95,6 +95,7 @@
         body.qr-bottom #qr-column { order: 2; }
         body.qr-bottom #ranking-section { order: 1; }
         body.qr-bottom #qr-column .qr-cutoff-slot { order: 1; }
+        body.qr-bottom #qr-column .rank-gap-slot { order: 1; }
         body.qr-bottom #qr-column .deadline-countdown { order: 2; }
         body.qr-bottom #qr-column #qr-section { order: 3; }
 
@@ -441,6 +442,11 @@
         /* UP 차이는 댓글 순위와 무관하게 QR 카드와 순위 목록 사이에 표시 */
         .qr-cutoff-slot { flex: 0 0 100%; width: 100%; }
         .qr-cutoff-slot:empty { display: none; }
+        .rank-gap-slot { flex: 0 0 100%; width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 0 4px; box-sizing: border-box; }
+        .rank-gap-slot:empty { display: none; }
+        .rank-gap-line { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text-secondary); text-align: right; }
+        .rank-gap-line b { font-weight: 900; color: var(--text-primary); }
+        .rank-gap-line .rg-up, .rank-gap-line .rg-down { font-weight: 900; color: var(--accent-color, #FF1744); }
 
         /* 너비(%)는 JS에서 댓글 카드 가로폭(=이 섹션의 폭) 기준으로 지정됨 */
         .qr-image { position: relative; width: 100%; aspect-ratio: 1 / 1; background-color: white; padding: 10px; border-radius: 8px; box-sizing: border-box; flex-shrink: 0; margin: 0 auto; }
@@ -930,6 +936,7 @@
                 </div>
             </div>
             <div class="qr-cutoff-slot" id="qr-cutoff-slot"></div>
+            <div class="rank-gap-slot" id="rank-gap-slot"></div>
             </div>
 
             <div id="ranking-section">
@@ -1449,6 +1456,15 @@ function renderComments(data, targetCommentId, cutoff, mode, aroundUp, aroundDow
     // 주변 보기에서는 실제 커트라인 경계에, 나머지 모드에서는 QR과 순위 목록 사이에 표시한다.
     renderQrCutoffGap(canShowCutoffGap && mode !== 'around' ? cutoffDiff : null, comparisonRank);
 
+    // 위·아래 순위와의 표차이 (rankGap=on 일 때만)
+    const showRankGap = new URLSearchParams(location.search).get('rankGap') === 'on';
+    const gapTargets = [];
+    if (showRankGap) {
+        if (pinnedComment) gapTargets.push({ comment: pinnedComment, rank: pinnedRank });
+        nickPinnedList.forEach(n => gapTargets.push({ comment: n.comment, rank: n.rank }));
+    }
+    renderRankGap(gapTargets, rankedComments);
+
     // 상단 고정 카드 (켜기 상태이거나, "내 순위만 보기" 모드일 때만 표시)
     const showPinnedCard = pinnedComment && (pinEnabled || mode === 'mine');
     if (showPinnedCard) {
@@ -1601,6 +1617,42 @@ function updateCutoffElement(el, diff, comparisonRank) {
     const value = cutoffLabel(diff);
     if (labelEl && labelEl.textContent !== label) labelEl.textContent = label;
     if (valueEl && valueEl.textContent !== value) valueEl.textContent = value;
+}
+
+function rankGapJosa(word) {
+    const ch = String(word).trim().slice(-1).charCodeAt(0);
+    return ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 ? '과' : '와';
+}
+
+function renderRankGap(targets, ranked) {
+    const slot = document.getElementById('rank-gap-slot');
+    if (!slot) return;
+    const upOf = (c) => c.likeCnt ?? c.up_cnt ?? c.good_cnt ?? 0;
+    const nickOf = (c) => String(c.userNick || c.user_nickname || c.userId || c.user_id || '알 수 없음');
+    const fmt = (n) => Number(n).toLocaleString('ko-KR');
+    const esc = (s) => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+    const html = targets.map(({ comment, rank }) => {
+        const me = upOf(comment);
+        const prev = ranked[rank - 2];
+        const next = ranked[rank];
+        const up = prev
+            ? `${rank - 1}위 ${esc(nickOf(prev))}${rankGapJosa(nickOf(prev))} <span class="rg-up">${fmt(upOf(prev) - me)}표</span>`
+            : '현재 <span class="rg-up">1위</span>';
+        const down = next
+            ? `${rank + 1}위 ${esc(nickOf(next))}${rankGapJosa(nickOf(next))} <span class="rg-down">${fmt(me - upOf(next))}표</span>`
+            : '마지막 순위';
+        const who = targets.length > 1 ? `<b>${esc(nickOf(comment))}</b> · ` : '';
+        return `<div class="rank-gap-line">${who}${up} · ${down}</div>`;
+    }).join('');
+
+    if (slot.dataset.sig === html) return;
+    slot.dataset.sig = html;
+    slot.innerHTML = html;
+    if (html) {
+        const qrColumn = document.getElementById('qr-column');
+        if (qrColumn) qrColumn.style.display = 'flex';
+    }
 }
 
 function renderQrCutoffGap(diff, comparisonRank) {

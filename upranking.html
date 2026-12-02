@@ -424,6 +424,14 @@
                 </div>
 
                 <div class="form-group" style="margin-top:14px;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showRankGap">
+                        위·아래 순위와의 표차이 표시
+                    </label>
+                    <p class="field-hint">예: "9위 나나문과 21표 · 11위 문모모와 90표"처럼 내 댓글 바로 위·아래 순위와의 UP 수 차이를 표시합니다.</p>
+                </div>
+
+                <div class="form-group" style="margin-top:14px;">
                     <p class="field-hint">예: 커트라인이 45위라면 내 UP 수와 45위의 UP 수 차이를 표시합니다.</p>
                 </div>
             </div>
@@ -720,6 +728,7 @@
             const link = document.getElementById('targetLink').value;
             const cutoff = document.getElementById('cutoff').value;
             const showCutoffGap = document.getElementById('showCutoffGap').checked;
+            const showRankGap = document.getElementById('showRankGap').checked;
             const deadline = document.getElementById('deadline').value;
             const showDeadline = document.getElementById('showDeadline').checked;
             const pinMode = document.querySelector('input[name="pinMode"]:checked').value;
@@ -743,6 +752,10 @@
 
             if (showCutoffGap) {
                 finalUrl += '&cutoffGap=on';
+            }
+
+            if (showRankGap) {
+                finalUrl += '&rankGap=on';
             }
 
             if (contentTitle.trim()) {
