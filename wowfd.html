@@ -40,6 +40,28 @@
   .dot.pulse{animation:pulse .8s ease-out}
   .dot.err{background:var(--up)}
   @keyframes pulse{to{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
+  .cc-전사{--c:#c9a27a}.cc-도적{--c:#ffe14d}.cc-마법사{--c:#4fc3f7}.cc-사냥꾼{--c:#a6d36a}.cc-흑마법사{--c:#a595e0}
+  .cc-사제{--c:#f2f3f7}.cc-드루이드{--c:#ff8a2a}.cc-성기사{--c:#ff7eb6}.cc-주술사{--c:#3b8bff}
+  :root:not([data-theme=dark]){}
+  :root:not([data-theme=dark]) .cc-전사{--c:#8b6a3e}:root:not([data-theme=dark]) .cc-도적{--c:#a38400}
+  :root:not([data-theme=dark]) .cc-마법사{--c:#0f86c2}:root:not([data-theme=dark]) .cc-사냥꾼{--c:#4e8a1a}
+  :root:not([data-theme=dark]) .cc-흑마법사{--c:#6b55b8}:root:not([data-theme=dark]) .cc-사제{--c:#4a4f60}
+  :root:not([data-theme=dark]) .cc-드루이드{--c:#d4650a}:root:not([data-theme=dark]) .cc-성기사{--c:#d03d85}
+  :root:not([data-theme=dark]) .cc-주술사{--c:#1f5fd1}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+  .tab{flex:none;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,var(--sub)) 55%,transparent);background:color-mix(in srgb,var(--c,var(--sub)) 10%,transparent);color:var(--c,var(--ink));font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .tab i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--sub)) 22%,transparent)}
+  .tab.on{background:color-mix(in srgb,var(--c,var(--sub)) 26%,transparent);box-shadow:0 0 0 1px var(--c,var(--sub)) inset}
+  .tab.all{--c:var(--ink)}
+  .search{width:100%;margin:2px 0 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--btn-line);background:var(--row);color:var(--ink);font:inherit;font-size:14px;outline:none}
+  .search:focus{border-color:var(--btn-hover)}
+  .nickline{display:flex;align-items:center;gap:6px;min-width:0}
+  .nickline .nick{flex:0 1 auto;min-width:0}
+  .badges{display:flex;gap:4px;flex:none}
+  .bd{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;line-height:1.5;white-space:nowrap;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+  .bd.tank{--c:#3b8bff}.bd.deal{--c:#ff5a5f}.bd.heal{--c:#2fb36b}
+  .bd.sec{opacity:.55}
+  .row[hidden]{display:none}
   .sec-title{font-size:12px;color:var(--accent);margin:4px 2px 8px;font-weight:700;display:none}
   #pinned:not(:empty) + .sep{display:block}
   .sep{display:none;height:1px;background:var(--line);margin:10px 0 12px}
@@ -113,6 +135,8 @@
       </button>
     </div>
   </header>
+  <div class="tabs" id="tabs"></div>
+  <input class="search" id="q" type="search" placeholder="닉네임 검색" autocomplete="off">
   <div class="list" id="pinned"></div>
   <div class="sep"></div>
   <div class="list" id="list"><div class="msg">순위를 불러오는 중입니다…</div></div>
@@ -146,6 +170,14 @@ const $list = document.getElementById('list');
 const $pinned = document.getElementById('pinned');
 const $dot = document.getElementById('dot');
 const $status = document.getElementById('status');
+
+const ROSTER = {"비챤":["사제",["힐","딜"]],"감블러":["전사",["탱"]],"박재박":["전사",["탱"]],"코렛트":["사냥꾼",["딜"]],"빙밍_":["사냥꾼",["딜"]],"마이곰이":["마법사",["딜"]],"하치_HACHI":["사냥꾼",["딜"]],"한결___":["마법사",["딜"]],"나나문":["흑마법사",["딜"]],"햇비":["성기사",["탱"]],"문모모":["드루이드",["딜"]],"단즈_":["흑마법사",["딜"]],"라로시_":["사제",["힐","딜"]],"얼그레":["주술사",["딜","힐"]],"유키라":["드루이드",["탱","딜"]],"마왕0216":["전사",["딜","탱"]],"캬앙":["사제",["힐","딜"]],"천양":["전사",["탱"]],"_녹초":["드루이드",["탱","힐"]],"시리안_레인":["드루이드",["힐","딜"]],"미르_MIR":["성기사",["힐","탱"]],"리냐_LINYA":["사제",["힐"]],"여르미_":["성기사",["탱","딜"]],"춘봉_":["드루이드",["탱","딜","힐"]],"RUSUK":["성기사",["딜","힐"]],"뽀린걸":["흑마법사",["딜"]],"체비_":["사냥꾼",["딜"]],"최또":["드루이드",["힐"]],"카푸_":["주술사",["딜","힐"]],"거대별":["사냥꾼",["딜"]],"임하밍":["사제",["딜","힐"]],"양지랖":["성기사",["탱","힐","딜"]],"묭씨":["드루이드",["딜","힐","탱"]],"데스해머쵸로":["마법사",["딜"]],"베베리":["흑마법사",["딜"]],"달타":["주술사",["딜"]],"유샥크":["주술사",["힐","딜"]],"냐쵸♥":["마법사",["딜"]],"깡담비":["흑마법사",["딜"]],"김웰로":["주술사",["딜","힐"]],"플리ㆍ":["성기사",["탱","힐"]],"빅토리~!":["마법사",["딜"]],"카노ミ☆":["드루이드",["힐","딜"]],"성기사샬롯":["전사",["탱","딜"]],"독고혜지_":["전사",["탱"]],"윤이제":["마법사",["딜"]],"진호.":["사제",["힐"]],"미현영♡":["흑마법사",["딜"]],"해파린~":["사제",["힐","딜"]],"히누히누":["마법사",["딜"]],"제제로이야":["드루이드",["힐","딜"]],"땡글땡글포포":["드루이드",["딜","힐"]],"김진아":["사제",["힐"]],"동검리르":["성기사",["딜","힐"]],"히키☆":["전사",["탱","딜"]],"빡룡":["흑마법사",["딜"]],"고여름_":["전사",["탱","딜"]],"다키_":["흑마법사",["딜"]],"니즈__":["성기사",["탱","힐"]],"파깡":["흑마법사",["딜"]],"비즈니스킴-":["성기사",["딜","힐"]],"섄디한":["사제",["힐","딜"]],"소피아-":["도적",["딜"]],"델라리":["주술사",["힐","딜"]],"매그피이":["주술사",["딜","힐"]],"티파니0421":["사냥꾼",["딜"]],"재닌":["성기사",["탱","힐"]],"미스정":["성기사",["힐","딜"]],"오늘님":["성기사",["딜","힐"]],"내가구자라니":["흑마법사",["딜"]],"김마렌":["주술사",["딜","힐"]],"왁굳의호냥이":["전사",["탱","딜"]],"왁파고_":["드루이드",["딜"]],"심양홍":["사제",["딜","힐"]],"주드":["사냥꾼",["딜"]],"두칠":["마법사",["딜"]],"르니":["주술사",["딜","힐"]],"돝돝비빔밥":["드루이드",["힐","딜"]],"제이제이잉":["흑마법사",["딜"]],"팝콘!":["마법사",["딜"]],"베이♬":["드루이드",["딜"]],"유키":["흑마법사",["딜"]],"뱀부안범부":["흑마법사",["딜"]],"냥츠":["사냥꾼",["딜"]],"시몽":["사냥꾼",["딜"]],"걍한줌":["사제",["힐","딜"]],"전사오슈이":["전사",["탱","딜"]],"흠냥b":["전사",["딜","탱"]],"비밀소녀♥":["사제",["힐","딜"]],"스티나_":["사제",["힐"]],"제갈통_":["사제",["힐","딜"]],"재수피기":["드루이드",["힐","딜"]],"김부각º":["주술사",["딜","힐"]],"설레지히":["마법사",["딜"]],"수미(˚▽˚)":["사제",["힐"]],"판다비♥":["사제",["힐","딜"]],"포도네♥":["주술사",["딜"]],"단지이럴수가":["주술사",["딜","힐"]],"에스냐~":["마법사",["딜"]],"루센_":["흑마법사",["딜"]],"채윤아":["마법사",["딜"]],"도이지":["사냥꾼",["딜"]],"소라Sora":["사제",["힐","딜"]],"킴카멘":["",["딜"]],"찰리씨":["드루이드",["탱"]],"김잇딥":["주술사",["딜","힐"]],"다요르":["드루이드",["탱","힐"]],"샤치_ξ":["드루이드",["힐","딜"]],"마오희":["사냥꾼",["딜"]],"삔삔_":["사제",["힐","딜"]],"가롱_":["마법사",["딜"]],"뚜닝":["주술사",["힐","딜"]],"치키쨩":["흑마법사",["딜"]],"카우리з":["드루이드",["딜","탱"]],"인루앙":["사냥꾼",["딜"]],"잠결.":["사냥꾼",["딜"]],"쿠리_KURI":["흑마법사",["딜"]],"단수아":["주술사",["딜","힐"]],"쿠모__":["마법사",["딜"]],"우야__":["흑마법사",["딜"]],"맹무리":["성기사",["탱","딜"]],"냐루이":["전사",["탱","딜"]],"놈삐_":["사제",["힐","딜"]],"사프로네타":["",["딜"]],"강삐닝":["드루이드",["딜","힐"]],"오백500":["전사",["탱"]],"해또잉":["성기사",["힐","딜"]],"수박♥":["사제",["힐","딜"]],"다채롬":["마법사",["딜"]],"까마귀_____":["사냥꾼",["딜"]],"#김미키":["사냥꾼",["딜"]],"전양꼬":["사제",["힐"]],"하지온":["사제",["힐"]],"뽀소리_":["드루이드",["딜","힐"]],"이루희":["마법사",["딜"]],"손진석.":["전사",["탱"]],"꼬마거북이_":["드루이드",["탱","딜","힐"]],"세온_":["드루이드",["탱","힐"]],"뽀끔o3o":["마법사",["딜"]],"#샤루루":["사제",["힐","딜"]],"이픙_":["",["힐"]],"모바샤":["주술사",["힐","딜"]],"냥애웅":["마법사",["딜"]],"코코넛츠_":["",["딜","탱"]],"강드-":["성기사",["딜"]],"류새백":["사제",["힐"]],"호진맨":["도적",["딜"]],"미리에":["드루이드",["힐","딜"]],"포그리":["",["탱","딜"]],"종겜추":["",["탱","딜","힐"]],"데미.":["마법사",["딜"]],"휴이,":["",["힐","딜"]],"꼰대곰":["",["딜","힐"]]};
+const CLASSES = ['전사','도적','마법사','사냥꾼','흑마법사','사제','드루이드','성기사','주술사'];
+const ROLE_CLS = {'탱':'tank','딜':'deal','힐':'heal'};
+const normNick = s => String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const rosterMap = new Map(Object.entries(ROSTER).map(([k,v]) => [normNick(k), v]));
+const infoOf = nick => rosterMap.get(normNick(nick));
+let tab = '전체', query = '';
 
 const rows = new Map();   // id -> {el, ...}
 let pins = load(KEY_PIN, []);
@@ -227,7 +259,7 @@ function makeRow(c){
       <button class="star" title="상단 고정">☆</button>
       <div class="rk"><b></b><span class="rd n"></span></div>
       <img class="av" alt="" referrerpolicy="no-referrer">
-      <div class="who"><div class="nick"></div><div class="prev"></div></div>
+      <div class="who"><div class="nickline"><span class="nick"></span><span class="badges"></span></div><div class="prev"></div></div>
       <div class="upwrap"><span class="ud n"></span><span class="uc">${THUMB}<span class="uv"></span></span></div>
       <div class="btns">
         <a class="go" target="_blank" rel="noopener" title="댓글로 이동">${LINK_ICO}</a>
@@ -255,6 +287,17 @@ function fillRow(el, c, now){
   set('.rk b', String(c.rank));
   set('.nick', c.nick);
   set('.prev', c.text.replace(/\s+/g, ' ') || (c.images.length ? '[사진]' : ''));
+
+  const info = infoOf(c.nick);
+  const bsig = info ? info[0] + '|' + info[1].join('') : '';
+  const bEl = el.querySelector('.badges');
+  if (bEl.dataset.sig !== bsig) {
+    bEl.dataset.sig = bsig; bEl.innerHTML = '';
+    if (info) {
+      if (info[0]) bEl.insertAdjacentHTML('beforeend', `<span class="bd cc-${info[0]}">${info[0]}</span>`);
+      info[1].forEach((rl, i) => bEl.insertAdjacentHTML('beforeend', `<span class="bd ${ROLE_CLS[rl]}${i ? ' sec' : ''}">${rl}</span>`));
+    }
+  }
 
   const av = el.querySelector('.av');
   if (c.profile && av.getAttribute('src') !== c.profile) av.src = c.profile;
@@ -320,12 +363,21 @@ function render(list, animate = true){
   }
   for (const [id, r] of rows) if (!seen.has(id)) { r.el.remove(); rows.delete(id); }
 
+  const visible = c => {
+    if (tab !== '전체') { const i = infoOf(c.nick); if (!i || i[0] !== tab) return false; }
+    if (query && !normNick(c.nick).includes(query)) return false;
+    return true;
+  };
+  const vis = new Map(list.map(c => [c.id, visible(c)]));
+
   const pinnedIds = list.filter(c => pins.includes(c.id)).map(c => c.id);
   const restIds = list.filter(c => !pins.includes(c.id)).map(c => c.id);
 
   // FLIP: 이동 전 위치 기록 → 재배치 → 역변환 후 transition
   const before = new Map();
-  if (animate) for (const [id, r] of rows) if (r.el.isConnected) before.set(id, r.el.getBoundingClientRect().top);
+  if (animate) for (const [id, r] of rows) if (r.el.isConnected && !r.el.hidden) before.set(id, r.el.getBoundingClientRect().top);
+  for (const [id, r] of rows) r.el.hidden = !vis.get(id);
+  renderTabs(list);
 
   const msg = $list.querySelector('.msg'); if (msg) msg.remove();
   placeRows(pinnedIds, restIds);
@@ -333,7 +385,7 @@ function render(list, animate = true){
   if (animate) {
     const moved = [];
     for (const [id, r] of rows) {
-      if (!before.has(id)) continue;
+      if (!before.has(id) || r.el.hidden) continue;
       const dy = before.get(id) - r.el.getBoundingClientRect().top;
       if (Math.abs(dy) > 1) moved.push([r.el, dy]);
     }
@@ -354,6 +406,24 @@ function render(list, animate = true){
     }
   }
 }
+
+function renderTabs(list){
+  const cnt = {}; CLASSES.forEach(k => cnt[k] = 0);
+  list.forEach(c => { const i = infoOf(c.nick); if (i && cnt[i[0]] != null) cnt[i[0]]++; });
+  const sig = [list.length, tab, ...CLASSES.map(k => cnt[k])].join(',');
+  const box = document.getElementById('tabs');
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig;
+  box.innerHTML = `<button class="tab all${tab==='전체'?' on':''}" data-t="전체">전체<i>${list.length}</i></button>` +
+    CLASSES.map(k => `<button class="tab cc-${k}${tab===k?' on':''}" data-t="${k}">${k}<i>${cnt[k]}</i></button>`).join('');
+}
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  tab = b.dataset.t; render(lastData, false);
+});
+document.getElementById('q').addEventListener('input', e => {
+  query = normNick(e.target.value); render(lastData, false);
+});
 
 function togglePin(id){
   pins = pins.includes(id) ? pins.filter(x => x !== id) : [...pins, id];
