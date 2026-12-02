@@ -191,6 +191,10 @@ const rosterMap = new Map(Object.entries(ROSTER).map(([k,v]) => [normNick(k), v]
 const infoOf = nick => rosterMap.get(normNick(nick));
 let tab = '전체', query = '';
 
+const FORCE_PIN = ['햇비'].map(normNick);   // 항상 상단 고정할 닉네임
+const isForced = c => FORCE_PIN.includes(normNick(c.nick));
+const isPinned = c => isForced(c) || pins.includes(c.id);
+
 const rows = new Map();   // id -> {el, ...}
 let pins = load(KEY_PIN, []);
 let hist = load(KEY_HIST, {});   // id -> [{t, up, rank}]
@@ -202,6 +206,7 @@ function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_
 
 /* ───── 댓글 필드 추출 (필드명이 달라도 최대한 찾아낸다) ───── */
 const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const wa = w => { const ch = String(w).trim().slice(-1).charCodeAt(0); return ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 ? '과' : '와'; };
 const fmt = n => Number(n).toLocaleString('ko-KR');
 const getId = c => String(c.pCommentNo ?? c.comment_no ?? c.commentNo ?? c.id ?? '');
 const getNick = c => c.userNick || c.user_nickname || c.userId || c.user_id || '알 수 없음';
@@ -330,8 +335,8 @@ function fillRow(el, c, now){
 
   // 펼친 내용
   const gaps = el.querySelector('.gaps');
-  const gUp = c.prevC ? `<span class="g u">▲ ${c.prevC.rank}위 ${esc(c.prevC.nick)}와 <b>${fmt(c.prevC.up - c.up)}</b>표 차이</span>` : `<span class="g n">현재 1위</span>`;
-  const gDn = c.nextC ? `<span class="g d">▼ ${c.nextC.rank}위 ${esc(c.nextC.nick)}와 <b>${fmt(c.up - c.nextC.up)}</b>표 차이</span>` : `<span class="g n">마지막 순위</span>`;
+  const gUp = c.prevC ? `<span class="g u">▲ ${c.prevC.rank}위 ${esc(c.prevC.nick)}${wa(c.prevC.nick)} <b>${fmt(c.prevC.up - c.up)}</b>표 차이</span>` : `<span class="g n">현재 1위</span>`;
+  const gDn = c.nextC ? `<span class="g d">▼ ${c.nextC.rank}위 ${esc(c.nextC.nick)}${wa(c.nextC.nick)} <b>${fmt(c.up - c.nextC.up)}</b>표 차이</span>` : `<span class="g n">마지막 순위</span>`;
   const gHtml = gUp + gDn;
   if (gaps.dataset.sig !== gHtml) { gaps.dataset.sig = gHtml; gaps.innerHTML = gHtml; }
   const txt = el.querySelector('.txt');
@@ -353,7 +358,8 @@ function fillRow(el, c, now){
     if (!d) { d = document.createElement('div'); d.className = 'debug'; el.querySelector('.detail').appendChild(d); }
     d.textContent = JSON.stringify(c.raw, null, 1);
   }
-  el.classList.toggle('pinned', pins.includes(c.id));
+  el.classList.toggle('pinned', isPinned(c));
+  el.querySelector('.star').title = isForced(c) ? '항상 고정' : '상단 고정';
 }
 
 const prows = new Map();   // 고정 영역용 복제 행 (id -> {el})
@@ -384,7 +390,7 @@ function render(list, animate = true){
     if (query && !normNick(c.nick).includes(query)) return false;
     return true;
   };
-  const pinnedItems = list.filter(c => pins.includes(c.id));
+  const pinnedItems = list.filter(isPinned).sort((a, b) => isForced(b) - isForced(a) || a.rank - b.rank);
 
   // FLIP: 이동 전 위치 기록
   const before = new Map();
@@ -396,9 +402,9 @@ function render(list, animate = true){
   for (const c of list) rows.get(c.id).el.hidden = !visible(c);
   renderTabs(list);
   const pinHtml = pinnedItems.map(c => {
-    const up = c.prevC ? `${c.prevC.rank}위 ${esc(c.prevC.nick)}와 <span class="u">${fmt(c.prevC.up - c.up)}표</span>` : '현재 <span class="u">1위</span>';
-    const dn = c.nextC ? `${c.nextC.rank}위 ${esc(c.nextC.nick)}와 <span class="d">${fmt(c.up - c.nextC.up)}표</span>` : '마지막 순위';
-    return `<div class="pl"><b>${esc(c.nick)}</b> ${c.rank}위 · ${up} · ${dn}</div>`;
+    const up = c.prevC ? `${c.prevC.rank}위 ${esc(c.prevC.nick)}${wa(c.prevC.nick)} <span class="u">${fmt(c.prevC.up - c.up)}표</span>` : '현재 <span class="u">1위</span>';
+    const dn = c.nextC ? `${c.nextC.rank}위 ${esc(c.nextC.nick)}${wa(c.nextC.nick)} <span class="d">${fmt(c.up - c.nextC.up)}표</span>` : '마지막 순위';
+    return `<div class="pl"><b>${esc(c.nick)}</b> · ${up} · ${dn}</div>`;
   }).join('');
   const pinfo = document.getElementById('pinfo');
   if (pinfo.dataset.sig !== pinHtml) { pinfo.dataset.sig = pinHtml; pinfo.innerHTML = pinHtml; }
@@ -451,6 +457,8 @@ document.getElementById('q').addEventListener('input', e => {
 });
 
 function togglePin(id){
+  const cur = lastData.find(x => x.id === id);
+  if (cur && isForced(cur)) return;
   pins = pins.includes(id) ? pins.filter(x => x !== id) : [...pins, id];
   save(KEY_PIN, pins);
   render(lastData, true);
