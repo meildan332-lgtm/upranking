@@ -446,6 +446,10 @@
         .rank-gap-slot:empty { display: none; }
         .rank-gap-line { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text-secondary); text-align: right; }
         .rank-gap-line b { font-weight: 900; color: var(--text-primary); }
+        .rank-gap-line { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+        .rank-gap-line .rg-item { display: inline-flex; align-items: center; gap: 6px; }
+        .rank-gap-line .rg-up, .rank-gap-line .rg-down { display: inline-flex; align-items: center; gap: 3px; font-size: 17px; }
+        .rank-gap-line .rg-ico { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
         .rank-gap-line .rg-up, .rank-gap-line .rg-down { font-weight: 900; color: var(--accent-color, #FF1744); }
 
         /* 너비(%)는 JS에서 댓글 카드 가로폭(=이 섹션의 폭) 기준으로 지정됨 */
@@ -1290,7 +1294,7 @@ async function fetchRealComments() {
         return;
     }
 
-    const match = targetUrl.match(/(?:#|[?&])comment_noti_?(\d+)/i)
+    const match = targetUrl.match(/(?:#|[?&])comment(?:_noti_?|_?no=?|=|_)?(\d+)/i)
         || targetUrl.match(/[?&](?:pCommentNo|commentNo)=(\d+)/i);
     const targetCommentId = match ? match[1] : null;
 
@@ -1636,14 +1640,16 @@ function renderRankGap(targets, ranked) {
         const me = upOf(comment);
         const prev = ranked[rank - 2];
         const next = ranked[rank];
+        const ARROW_UP = '<svg class="rg-ico" viewBox="0 0 24 24" aria-label="위"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+        const ARROW_DOWN = '<svg class="rg-ico" viewBox="0 0 24 24" aria-label="아래"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
         const up = prev
-            ? `${rank - 1}위 ${esc(nickOf(prev))}${rankGapJosa(nickOf(prev))} <span class="rg-up">${fmt(upOf(prev) - me)}표</span>`
-            : '현재 <span class="rg-up">1위</span>';
+            ? `<span class="rg-item">${rank - 1}위 <span class="rg-up">${ARROW_UP}${fmt(upOf(prev) - me)}표</span></span>`
+            : '<span class="rg-item">현재 <span class="rg-up">1위</span></span>';
         const down = next
-            ? `${rank + 1}위 ${esc(nickOf(next))}${rankGapJosa(nickOf(next))} <span class="rg-down">${fmt(me - upOf(next))}표</span>`
-            : '마지막 순위';
+            ? `<span class="rg-item">${rank + 1}위 <span class="rg-down">${ARROW_DOWN}${fmt(me - upOf(next))}표</span></span>`
+            : '<span class="rg-item">마지막 순위</span>';
         const who = targets.length > 1 ? `<b>${esc(nickOf(comment))}</b> · ` : '';
-        return `<div class="rank-gap-line">${who}${up} · ${down}</div>`;
+        return `<div class="rank-gap-line">${who}${up}${down}</div>`;
     }).join('');
 
     if (slot.dataset.sig === html) return;
