@@ -32,7 +32,7 @@
   *{box-sizing:border-box}
   html{-webkit-font-smoothing:antialiased}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Noto Sans KR',sans-serif}
-  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
   header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
   h1{margin:0;font-size:20px;letter-spacing:-.03em}
   .status{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:8px}
@@ -48,12 +48,12 @@
   :root:not([data-theme=dark]) .cc-흑마법사{--c:#6b55b8}:root:not([data-theme=dark]) .cc-사제{--c:#4a4f60}
   :root:not([data-theme=dark]) .cc-드루이드{--c:#d4650a}:root:not([data-theme=dark]) .cc-성기사{--c:#d03d85}
   :root:not([data-theme=dark]) .cc-주술사{--c:#1f5fd1}
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 12px}
   .tab{flex:none;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,var(--sub)) 55%,transparent);background:color-mix(in srgb,var(--c,var(--sub)) 10%,transparent);color:var(--c,var(--ink));font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
   .tab i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--sub)) 22%,transparent)}
   .tab.on{background:color-mix(in srgb,var(--c,var(--sub)) 26%,transparent);box-shadow:0 0 0 1px var(--c,var(--sub)) inset}
   .tab.all{--c:var(--ink)}
-  .search{width:100%;margin:2px 0 12px;padding:10px 14px;border-radius:10px;border:1px solid var(--btn-line);background:var(--row);color:var(--ink);font:inherit;font-size:14px;outline:none}
+  .search{width:100%;margin:2px 0 12px;padding:12px 18px;border-radius:999px;border:1px solid var(--btn-line);background:var(--row);color:var(--ink);font:inherit;font-size:14px;outline:none}
   .search:focus{border-color:var(--btn-hover)}
   .nickline{display:flex;align-items:center;gap:6px;min-width:0}
   .nickline .nick{flex:0 1 auto;min-width:0}
@@ -65,13 +65,14 @@
   .sec-title{font-size:12px;color:var(--accent);margin:4px 2px 8px;font-weight:700;display:none}
   #pinned:not(:empty) + .sep{display:block}
   .sep{display:none;height:1px;background:var(--line);margin:10px 0 12px}
-  .list{position:relative}
+  .list{position:relative;display:flex;flex-direction:column;gap:8px}
+  #pinned:empty{display:none}
 
-  .row{background:var(--row);border-bottom:1px solid var(--line);transition:background .15s}
+  .row{background:var(--row);border:1px solid var(--line);border-radius:20px;transition:background .15s}
   .row:hover{background:var(--row-hover)}
   .row.moving{position:relative;z-index:2;box-shadow:var(--shadow)}
-  .main{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 8px;min-height:68px}
-  .star{flex:none;width:30px;height:30px;border:0;background:none;color:var(--dim);font-size:18px;cursor:pointer;line-height:1;border-radius:8px}
+  .main{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 8px;min-height:62px}
+  .star{flex:none;width:32px;height:32px;border:0;background:none;color:var(--dim);font-size:18px;cursor:pointer;line-height:1;border-radius:50%}
   .star:hover{color:var(--accent)}
   .row.pinned .star{color:var(--accent)}
   .rk{flex:none;width:46px;text-align:center}
@@ -81,28 +82,30 @@
   .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--av);object-fit:cover}
   .who{flex:1;min-width:0}
   .nick{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .prev{font-size:13px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row.open .prev{visibility:hidden}
-  .upwrap{flex:none;display:flex;align-items:center;gap:10px}
+    .upwrap{flex:none;display:flex;align-items:center;gap:10px}
   .ud{font-size:12px;font-weight:700;min-width:34px;text-align:right}
   .ud.u{color:var(--up)} .ud.d{color:var(--down)} .ud.n{color:var(--dim);font-weight:500}
   .uc{display:flex;align-items:center;gap:5px;font-size:16px;font-weight:800;min-width:74px;justify-content:flex-end;font-variant-numeric:tabular-nums}
-  .uc svg{width:15px;height:15px;fill:var(--sub)}
+  .uc svg{width:16px;height:16px;fill:var(--up)}
   .uc.flash{animation:flash .9s ease-out}
   @keyframes flash{0%{color:var(--accent);transform:scale(1.12)}100%{color:var(--ink);transform:scale(1)}}
   .btns{flex:none;display:flex;flex-direction:column;gap:4px}
-  .btns a,.btns button{width:28px;height:26px;border:1px solid var(--btn-line);background:var(--btn);color:var(--sub);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;padding:0}
+  .btns a,.btns button{width:28px;height:28px;border:1px solid var(--btn-line);background:var(--btn);color:var(--sub);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;padding:0}
   .btns a:hover,.btns button:hover{color:var(--ink);border-color:var(--btn-hover)}
   .btns svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
   .row.open .ex svg{transform:rotate(180deg)}
 
-  .detail{display:none;padding:0 14px 16px 62px}
+  .detail{display:none;padding:0 18px 16px 66px}
   .row.open .detail{display:block}
+  .gaps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .g{font-size:12px;padding:4px 12px;border-radius:999px;background:var(--btn);border:1px solid var(--btn-line);color:var(--sub)}
+  .g b{font-weight:800}
+  .g.u b{color:var(--up)} .g.d b{color:var(--down)}
   .txt{font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--txt)}
   .imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .imgs:empty{display:none}
-  .imgs img{max-width:min(100%,420px);max-height:420px;border-radius:10px;background:var(--img);cursor:zoom-in}
-  .debug{margin-top:10px;font-size:11px;color:var(--dim);white-space:pre-wrap;word-break:break-all;background:var(--dbg);padding:8px;border-radius:8px}
+  .imgs img{max-width:min(100%,420px);max-height:420px;border-radius:16px;background:var(--img);cursor:zoom-in}
+  .debug{margin-top:10px;font-size:11px;color:var(--dim);white-space:pre-wrap;word-break:break-all;background:var(--dbg);padding:8px;border-radius:12px}
 
   .msg{padding:60px 0;text-align:center;color:var(--sub);font-size:14px}
   .msg.err{color:var(--up)}
@@ -116,7 +119,7 @@
     .av{width:36px;height:36px}
     .uc{min-width:62px;font-size:14px}
     .ud{min-width:26px}
-    .detail{padding-left:14px}
+    .detail{padding-left:16px}
   }
 </style>
 </head>
@@ -162,7 +165,7 @@ const KEY_PIN = 'wowfd:pins';
 const KEY_HIST = 'wowfd:hist';
 const DEBUG = new URLSearchParams(location.search).has('debug');
 
-const THUMB = '<svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>';
+const THUMB = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.7 1.1 4.6 2.6.2.3.6.3.8 0 .9-1.5 2.5-2.6 4.6-2.6 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const LINK_ICO = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const CHEV_ICO = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 
@@ -189,6 +192,7 @@ function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return
 function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} }
 
 /* ───── 댓글 필드 추출 (필드명이 달라도 최대한 찾아낸다) ───── */
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const fmt = n => Number(n).toLocaleString('ko-KR');
 const getId = c => String(c.pCommentNo ?? c.comment_no ?? c.commentNo ?? c.id ?? '');
 const getNick = c => c.userNick || c.user_nickname || c.userId || c.user_id || '알 수 없음';
@@ -259,14 +263,14 @@ function makeRow(c){
       <button class="star" title="상단 고정">☆</button>
       <div class="rk"><b></b><span class="rd n"></span></div>
       <img class="av" alt="" referrerpolicy="no-referrer">
-      <div class="who"><div class="nickline"><span class="nick"></span><span class="badges"></span></div><div class="prev"></div></div>
+      <div class="who"><div class="nickline"><span class="nick"></span><span class="badges"></span></div></div>
       <div class="upwrap"><span class="ud n"></span><span class="uc">${THUMB}<span class="uv"></span></span></div>
       <div class="btns">
         <a class="go" target="_blank" rel="noopener" title="댓글로 이동">${LINK_ICO}</a>
         <button class="ex" title="내용 펼치기">${CHEV_ICO}</button>
       </div>
     </div>
-    <div class="detail"><div class="txt"></div><div class="imgs"></div></div>`;
+    <div class="detail"><div class="gaps"></div><div class="txt"></div><div class="imgs"></div></div>`;
   el.querySelector('.star').onclick = () => togglePin(c.id);
   el.querySelector('.ex').onclick = () => el.classList.toggle('open');
   el.querySelector('.main').addEventListener('dblclick', e => {
@@ -286,7 +290,6 @@ function fillRow(el, c, now){
   const set = (sel, txt) => { const n = el.querySelector(sel); if (n.textContent !== txt) n.textContent = txt; return n; };
   set('.rk b', String(c.rank));
   set('.nick', c.nick);
-  set('.prev', c.text.replace(/\s+/g, ' ') || (c.images.length ? '[사진]' : ''));
 
   const info = infoOf(c.nick);
   const bsig = info ? info[0] + '|' + info[1].join('') : '';
@@ -317,6 +320,11 @@ function fillRow(el, c, now){
   const rd = el.querySelector('.rd'); rd.className = 'rd ' + rc; rd.textContent = rt;
 
   // 펼친 내용
+  const gaps = el.querySelector('.gaps');
+  const gUp = c.prevC ? `<span class="g u">▲ ${c.prevC.rank}위 ${esc(c.prevC.nick)}와 <b>${fmt(c.prevC.up - c.up)}</b>표 차이</span>` : `<span class="g n">현재 1위</span>`;
+  const gDn = c.nextC ? `<span class="g d">▼ ${c.nextC.rank}위 ${esc(c.nextC.nick)}와 <b>${fmt(c.up - c.nextC.up)}</b>표 차이</span>` : `<span class="g n">마지막 순위</span>`;
+  const gHtml = gUp + gDn;
+  if (gaps.dataset.sig !== gHtml) { gaps.dataset.sig = gHtml; gaps.innerHTML = gHtml; }
   const txt = el.querySelector('.txt');
   if (txt.textContent !== c.text) txt.textContent = c.text;
   const imgsEl = el.querySelector('.imgs');
@@ -340,54 +348,56 @@ function fillRow(el, c, now){
   el.querySelector('.star').textContent = pins.includes(c.id) ? '★' : '☆';
 }
 
-function placeRows(orderPinned, orderRest){
-  const place = (container, ids) => {
-    let ref = container.firstElementChild;
-    for (const id of ids) {
-      const el = rows.get(id).el;
-      if (el === ref) { ref = ref.nextElementSibling; continue; }
-      container.insertBefore(el, ref);
-    }
-  };
-  place($pinned, orderPinned);
-  place($list, orderRest);
+const prows = new Map();   // 고정 영역용 복제 행 (id -> {el})
+
+function syncMap(map, items, now){
+  const seen = new Set();
+  for (const c of items) {
+    seen.add(c.id);
+    if (!map.has(c.id)) map.set(c.id, { el: makeRow(c) });
+    fillRow(map.get(c.id).el, c, now);
+  }
+  for (const [id, r] of map) if (!seen.has(id)) { r.el.remove(); map.delete(id); }
+}
+
+function placeIn(container, ids, map){
+  let ref = container.firstElementChild;
+  for (const id of ids) {
+    const el = map.get(id).el;
+    if (el === ref) { ref = ref.nextElementSibling; continue; }
+    container.insertBefore(el, ref);
+  }
 }
 
 function render(list, animate = true){
   const now = Date.now();
-  const seen = new Set();
-  for (const c of list) {
-    seen.add(c.id);
-    if (!rows.has(c.id)) rows.set(c.id, { el: makeRow(c) });
-    fillRow(rows.get(c.id).el, c, now);
-  }
-  for (const [id, r] of rows) if (!seen.has(id)) { r.el.remove(); rows.delete(id); }
-
   const visible = c => {
     if (tab !== '전체') { const i = infoOf(c.nick); if (!i || i[0] !== tab) return false; }
     if (query && !normNick(c.nick).includes(query)) return false;
     return true;
   };
-  const vis = new Map(list.map(c => [c.id, visible(c)]));
+  const pinnedItems = list.filter(c => pins.includes(c.id));
 
-  const pinnedIds = list.filter(c => pins.includes(c.id)).map(c => c.id);
-  const restIds = list.filter(c => !pins.includes(c.id)).map(c => c.id);
-
-  // FLIP: 이동 전 위치 기록 → 재배치 → 역변환 후 transition
+  // FLIP: 이동 전 위치 기록
   const before = new Map();
-  if (animate) for (const [id, r] of rows) if (r.el.isConnected && !r.el.hidden) before.set(id, r.el.getBoundingClientRect().top);
-  for (const [id, r] of rows) r.el.hidden = !vis.get(id);
+  const all = () => [...[...rows].map(([id, r]) => ['m' + id, r.el]), ...[...prows].map(([id, r]) => ['p' + id, r.el])];
+  if (animate) for (const [k, el] of all()) if (el.isConnected && !el.hidden) before.set(k, el.getBoundingClientRect().top);
+
+  syncMap(rows, list, now);
+  syncMap(prows, pinnedItems, now);
+  for (const c of list) rows.get(c.id).el.hidden = !visible(c);
   renderTabs(list);
 
   const msg = $list.querySelector('.msg'); if (msg) msg.remove();
-  placeRows(pinnedIds, restIds);
+  placeIn($list, list.map(c => c.id), rows);
+  placeIn($pinned, pinnedItems.map(c => c.id), prows);
 
   if (animate) {
     const moved = [];
-    for (const [id, r] of rows) {
-      if (!before.has(id) || r.el.hidden) continue;
-      const dy = before.get(id) - r.el.getBoundingClientRect().top;
-      if (Math.abs(dy) > 1) moved.push([r.el, dy]);
+    for (const [k, el] of all()) {
+      if (!before.has(k) || el.hidden) continue;
+      const dy = before.get(k) - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > 1) moved.push([el, dy]);
     }
     moved.forEach(([el, dy]) => {
       el.style.transition = 'none';
@@ -456,7 +466,7 @@ async function tick(){
     })).filter(c => c.id);
 
     list.sort((a, b) => b.up - a.up || (Number(a.id) - Number(b.id)));
-    list.forEach((c, i) => c.rank = i + 1);
+    list.forEach((c, i) => { c.rank = i + 1; c.prevC = list[i - 1]; c.nextC = list[i + 1]; });
 
     const now = Date.now();
     record(list, now);
