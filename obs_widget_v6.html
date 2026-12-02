@@ -601,14 +601,12 @@
         .rank-number.rank-change-up { color: #4CAF50 !important; }
         .rank-number.rank-change-down { color: #FF5252 !important; }
 
-/* ===== 디자인3: 던전 도감 스타일 메탈 & 반투명 다크 (라이트/다크 동일 디자인) ===== */
-        body.design-wow,
-        body.design-wow.theme-light {
+/* ===== 디자인3: 던전 도감 스타일 메탈 & 반투명 다크 (라이트=은색금속 / 다크=금색금속) ===== */
+        body.design-wow {
             --wow-gold: #ffd100;
-            --wow-gold-soft: #e5be5a;
-            --wow-metal-hi: #c8ceda;
-            --wow-metal-mid: #6d7484;
-            --wow-metal-lo: #2b2f3a;
+            --wow-frame-hi: #f5d36c;
+            --wow-frame-mid: #b88928;
+            --wow-frame-lo: #4a3510;
             --wow-panel: linear-gradient(180deg, rgba(16, 17, 22, 0.82) 0%, rgba(7, 8, 11, 0.86) 100%);
             --wow-card: linear-gradient(180deg, rgba(25, 27, 35, 0.86) 0%, rgba(11, 12, 16, 0.90) 100%);
             --text-primary: #f7f4eb;
@@ -627,22 +625,33 @@
             --update-text-shadow: 1px 1px 0 #000;
         }
 
+        body.design-wow.theme-light {
+            --wow-frame-hi: #e2e7f0;
+            --wow-frame-mid: #8e97a8;
+            --wow-frame-lo: #383e4a;
+            --wow-panel: linear-gradient(180deg, rgba(17, 19, 25, 0.82) 0%, rgba(8, 9, 13, 0.86) 100%);
+            --wow-card: linear-gradient(180deg, rgba(26, 29, 38, 0.86) 0%, rgba(12, 13, 18, 0.90) 100%);
+            --text-primary: #f5f7fb;
+            --text-secondary: #cfd5e2;
+            --text-muted: #8d95a6;
+        }
+
         /* 바깥 큰 패널 = 도감 창 느낌의 이중 메탈 베벨 + 반투명 다크 */
         html body.design-wow #widget-container {
             position: relative;
             padding: 18px;
-            border: 2px solid var(--wow-metal-hi);
+            border: 2px solid var(--wow-frame-hi);
             border-radius: 8px;
             background:
-                linear-gradient(180deg, rgba(255, 209, 0, 0.05), transparent 140px),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 140px),
                 var(--wow-panel);
             box-shadow:
                 0 0 0 1px #050507,
-                0 0 0 3px var(--wow-metal-lo),
+                0 0 0 3px var(--wow-frame-lo),
                 0 0 0 4px #000,
                 inset 0 1px 0 rgba(255, 255, 255, 0.34),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.85),
-                inset 0 0 0 1px rgba(109, 116, 132, 0.45),
+                inset 0 0 0 1px var(--wow-frame-mid),
                 0 10px 26px rgba(0, 0, 0, 0.75);
         }
         html body.design-wow.background-off #widget-container {
@@ -651,30 +660,30 @@
             box-shadow: none !important;
         }
 
-        /* 헤더 = 도감 상단 타이틀 바 + 골드/메탈 구분선 */
+        /* 헤더 = 도감 상단 타이틀 바 + 메탈 구분선 */
         html body.design-wow .widget-header {
             align-items: center;
             padding: 0 4px 11px;
             margin-bottom: 2px;
-            border-bottom: 1px solid rgba(200, 206, 218, 0.35);
+            border-bottom: 1px solid var(--wow-frame-mid);
             box-shadow: 0 1px 0 rgba(0, 0, 0, 0.9);
         }
         html body.design-wow .widget-title {
-            color: var(--wow-gold);
+            color: var(--wow-frame-hi);
             font-size: 24px;
             font-weight: 800;
             letter-spacing: 0.01em;
             text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 0 0 8px rgba(0, 0, 0, 0.85);
         }
         html body.design-wow .deadline-text {
-            color: #fff8dc;
+            color: var(--text-primary);
             background: rgba(9, 10, 14, 0.82);
-            border: 1px solid var(--wow-metal-mid);
+            border: 1px solid var(--wow-frame-mid);
             border-radius: 4px;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 3px rgba(0, 0, 0, 0.75);
             text-shadow: 1px 1px 0 #000;
         }
-        html body.design-wow .countdown-value { color: var(--wow-gold); text-shadow: 1px 1px 0 #000; }
+        html body.design-wow .countdown-value { color: var(--wow-frame-hi); text-shadow: 1px 1px 0 #000; }
         html body.design-wow .countdown-label,
         html body.design-wow .countdown-ended { color: var(--text-primary); text-shadow: 1px 1px 0 #000; }
 
@@ -688,12 +697,12 @@
             padding: 8px 14px 8px 12px;
             gap: 0;
             overflow: hidden;
-            border: 1px solid rgba(200, 206, 218, 0.56);
+            border: 1px solid var(--wow-frame-hi);
             border-radius: 5px;
             background: var(--wow-card);
             box-shadow:
                 0 0 0 1px rgba(0, 0, 0, 0.9),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.8),
                 0 3px 8px rgba(0, 0, 0, 0.6);
             filter: none;
@@ -727,13 +736,13 @@
             min-height: 0;
             aspect-ratio: 1 / 1;
             margin: 0 14px 0 0;
-            border: 2px solid var(--wow-gold-soft);
+            border: 2px solid var(--wow-frame-hi);
             border-radius: 50%;
             object-fit: cover;
             background: #14161f;
             box-shadow:
                 0 0 0 1px #000,
-                0 0 0 3px var(--wow-metal-lo),
+                0 0 0 3px var(--wow-frame-lo),
                 0 3px 6px rgba(0, 0, 0, 0.85);
         }
         html body.design-wow #comment-list .info-col {
@@ -778,7 +787,7 @@
 
         /* 내 댓글 / 고정 댓글 */
         html body.design-wow #comment-list .pinned-comment {
-            border: 2px solid var(--accent-color, var(--wow-metal-hi));
+            border: 2px solid var(--accent-color, var(--wow-frame-hi));
             background:
                 linear-gradient(180deg, rgba(var(--accent-color-rgb), 0.24), rgba(var(--accent-color-rgb), 0.08)),
                 linear-gradient(180deg, rgba(25, 27, 35, 0.90), rgba(11, 12, 16, 0.94));
@@ -788,7 +797,7 @@
                 0 0 12px rgba(var(--accent-color-rgb), 0.35);
         }
         html body.design-wow.accent-none #comment-list .pinned-comment {
-            border-color: var(--wow-metal-hi);
+            border-color: var(--wow-frame-hi);
             box-shadow:
                 0 0 0 1px #000,
                 inset 0 1px 0 rgba(255, 255, 255, 0.26);
@@ -808,47 +817,47 @@
         /* 커트라인 / 순위차이 줄 */
         html body.design-wow .cutoff-row::before {
             height: 1px;
-            background: rgba(200, 206, 218, 0.48);
+            background: var(--wow-frame-mid);
         }
         html body.design-wow .cutoff-row::after {
             width: 7px;
             height: 7px;
             border-radius: 1px;
             transform: rotate(45deg);
-            background: var(--wow-gold);
+            background: var(--wow-frame-hi);
             top: calc(50% - 3px);
         }
         html body.design-wow .cutoff-label { color: var(--text-secondary); text-shadow: 1px 1px 0 #000; }
-        html body.design-wow .cutoff-value { color: var(--wow-gold); text-shadow: 1px 1px 0 #000; }
+        html body.design-wow .cutoff-value { color: var(--wow-frame-hi); text-shadow: 1px 1px 0 #000; }
         html body.design-wow .rank-gap-line { color: var(--text-secondary); text-shadow: 1px 1px 0 #000; }
         html body.design-wow .rank-gap-line b { color: var(--text-primary); }
         html body.design-wow .update-time { color: var(--text-muted); }
 
         /* QR 카드 */
         html body.design-wow .qr-section {
-            border: 1px solid rgba(200, 206, 218, 0.56);
+            border: 1px solid var(--wow-frame-hi);
             border-radius: 5px;
             background: var(--wow-card);
             box-shadow:
                 0 0 0 1px rgba(0, 0, 0, 0.9),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.8),
                 0 3px 8px rgba(0, 0, 0, 0.6);
         }
         html body.design-wow .qr-image {
-            border: 2px solid var(--wow-metal-hi);
+            border: 2px solid var(--wow-frame-hi);
             border-radius: 4px;
-            box-shadow: 0 0 0 1px #000, 0 0 0 3px var(--wow-metal-lo);
+            box-shadow: 0 0 0 1px #000, 0 0 0 3px var(--wow-frame-lo);
         }
         html body.design-wow .qr-profile-image {
-            border-color: var(--wow-metal-hi);
+            border-color: var(--wow-frame-hi);
             box-shadow: 0 0 0 1px #000;
         }
         html body.design-wow .qr-desc {
-            color: var(--wow-gold) !important;
+            color: var(--wow-frame-hi) !important;
             text-shadow: 1px 1px 0 #000;
         }
-        
+  
     </style>
 </head>
 <body>
