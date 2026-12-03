@@ -911,6 +911,30 @@
         html body.design-wow .qr-desc { color: var(--w-qr-desc) !important; text-shadow: var(--w-ts); }
 
 
+
+        /* 디자인3: QR · 댓글 외곽선 제거 (라이트/다크 공통, 내 댓글 포함) */
+        html body.design-wow .qr-section,
+        html body.design-wow #comment-list .comment-box {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        html body.design-wow .qr-image { border: 0; box-shadow: none; }
+        /* 내 댓글은 외곽선 없이 포인트 색 배경으로만 구분 */
+        html body.design-wow #comment-list .pinned-comment {
+            background: linear-gradient(180deg, rgba(var(--accent-color-rgb),.30), rgba(var(--accent-color-rgb),.14));
+        }
+        /* 댓글이 2개 이상일 때만, 댓글과 댓글 사이에 구분선 */
+        html body.design-wow #comment-list .comment-box:has(~ .comment-box) {
+            border-bottom: 1px solid var(--w-line);
+        }
+        /* 라이트: 포인트 색상 설정과 무관하게 짙은 갈색 고정 */
+        html body.design-wow.theme-light {
+            --accent-color: #4c351e !important;
+            --accent-color-rgb: 76, 53, 30 !important;
+        }
+
 </style>
 </head>
 <body>
