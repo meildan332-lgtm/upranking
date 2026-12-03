@@ -921,6 +921,9 @@
             box-shadow: none;
         }
         html body.design-wow .qr-image { border: 0; box-shadow: none; }
+        /* QR과 댓글 사이 여백 축소 (QR이 위/아래인 경우) */
+        html body.design-wow:not(.layout-horizontal):not(.qr-bottom) .qr-section { padding-bottom: 2px; }
+        html body.design-wow.qr-bottom:not(.layout-horizontal) .qr-section { padding-top: 2px; }
         /* 내 댓글은 외곽선 없이 포인트 색 배경으로만 구분 */
         html body.design-wow #comment-list .pinned-comment {
             background: linear-gradient(180deg, rgba(var(--accent-color-rgb),.30), rgba(var(--accent-color-rgb),.14));
