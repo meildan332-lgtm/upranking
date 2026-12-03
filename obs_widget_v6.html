@@ -924,19 +924,34 @@
         /* QR과 댓글 사이 여백 축소 (QR이 위/아래인 경우) */
         html body.design-wow:not(.layout-horizontal):not(.qr-bottom) .qr-section { padding-bottom: 2px; }
         html body.design-wow.qr-bottom:not(.layout-horizontal) .qr-section { padding-top: 2px; }
-        /* 내 댓글은 외곽선 없이 포인트 색 배경으로만 구분 */
-        html body.design-wow #comment-list .pinned-comment {
-            background: linear-gradient(180deg, rgba(var(--accent-color-rgb),.30), rgba(var(--accent-color-rgb),.14));
-        }
+        /* 내 댓글: 배경 어둡게 하는 효과 없음 */
+        html body.design-wow #comment-list .pinned-comment { background: transparent; box-shadow: none; }
         /* 댓글이 2개 이상일 때만, 댓글과 댓글 사이에 구분선 */
         html body.design-wow #comment-list .comment-box:has(~ .comment-box) {
             border-bottom: 1px solid var(--w-line);
         }
-        /* 라이트: 포인트 색상 설정과 무관하게 짙은 갈색 고정 */
-        html body.design-wow.theme-light {
+        /* 라이트: 순위 숫자만 짙은 갈색 고정, 나머지는 포인트 색 */
+        html body.design-wow.theme-light { --w-rank: #4c351e; }
+        /* 라이트 + 포인트 '없음': 프레임은 짙은 갈색 */
+        html body.design-wow.theme-light.accent-none {
             --accent-color: #4c351e !important;
             --accent-color-rgb: 76, 53, 30 !important;
         }
+
+        /* 다크: 포인트 색이 있으면 금색 프레임을 포인트 색으로 ('없음'은 금색 유지) */
+        html body.design-wow:not(.theme-light):not(.accent-none) {
+            --w-panel-border: var(--accent-color);
+            --w-panel-shadow: 0 0 0 5px rgba(22,17,13,.88), 0 0 0 7px rgba(var(--accent-color-rgb),.55), 0 14px 35px rgba(0,0,0,.8), inset 0 0 35px rgba(var(--accent-color-rgb),.13);
+            --w-inner-line: rgba(var(--accent-color-rgb),.55);
+        }
+        html body.design-wow:not(.theme-light):not(.accent-none):not(.background-off) #widget-container::after { border-color: rgba(var(--accent-color-rgb),.4); }
+        html body.design-wow:not(.theme-light):not(.accent-none) .wow-rune { color: var(--accent-color); }
+
+        /* QR과 댓글을 딱 붙임 (세로 배치) */
+        html body.design-wow:not(.layout-horizontal) #widget-main { gap: 0; }
+        html body.design-wow:not(.layout-horizontal):not(.qr-bottom) .qr-section { margin-bottom: 0; padding-bottom: 0; }
+        html body.design-wow.qr-bottom:not(.layout-horizontal) .qr-section { margin-top: 0; padding-top: 0; }
+        html body.design-wow:not(.layout-horizontal):not(.qr-bottom) #comment-list .comment-box:first-child { min-height: 68px; padding-top: 0; }
 
 </style>
 </head>
